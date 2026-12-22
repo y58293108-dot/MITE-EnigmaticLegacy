@@ -1,0 +1,439 @@
+package org.moddedmite.enigmatic;
+
+import com.inf1nlty.elytra.ElytraInit;
+import net.minecraft.Block;
+import net.minecraft.CraftingManager;
+import net.minecraft.CraftingResult;
+import net.minecraft.EnchantmentHelper;
+import net.minecraft.FurnaceRecipes;
+import net.minecraft.IRecipe;
+import net.minecraft.InventoryCrafting;
+import net.minecraft.Item;
+import net.minecraft.ItemStack;
+import net.minecraft.Material;
+import net.minecraft.World;
+import net.xiaoyu233.fml.reload.event.RecipeRegistryEvent;
+
+import java.util.Map;
+
+public final class EnigmaticRecipes {
+    private EnigmaticRecipes() {}
+
+    public static Item findOptionalModItem(String token) {
+        for (int i = 256; i < Item.itemsList.length; i++) {
+            Item it = Item.itemsList[i];
+            if (it == null) continue;
+            String u = it.getUnlocalizedName();
+            if (u != null && u.toLowerCase().contains(token)) {
+                return it;
+            }
+        }
+        return null;
+    }
+
+    public static Item resolveBaseElytraItem() {
+        if (ElytraInit.ELYTRA != null) {
+            return ElytraInit.ELYTRA;
+        }
+        Item found = findOptionalModItem("elytra");
+        return found != null ? found : Item.feather;
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void registerAll(RecipeRegistryEvent ev) {
+        FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumOre.blockID, new ItemStack(EnigmaticItems.etheriumScraps, 1));
+        FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumScraps.itemID, new ItemStack(EnigmaticItems.etheriumIngot, 1));
+
+        Item vibIngot = findOptionalModItem("vibranium");
+        if (vibIngot != null && !(vibIngot.getUnlocalizedName().toLowerCase().contains("ingot"))) {
+            Item exact = findOptionalModItem("ingotvibranium");
+            if (exact == null) exact = findOptionalModItem("vibranium_ingot");
+            if (exact != null) vibIngot = exact;
+        }
+        Item topMetal = (vibIngot != null) ? vibIngot : Item.ingotAdamantium;
+        Item baseElytra = resolveBaseElytraItem();
+
+        // Storage & Deco Blocks
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumBlock, 1), 120.0F, "EEE", "EEE", "EEE", 'E', EnigmaticItems.etheriumIngot);
+        shapeless(ev, new ItemStack(EnigmaticItems.etheriumIngot, 9), 40.0F, EnigmaticItems.etheriumBlock);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumIngot, 1), 60.0F, "NNN", "NNN", "NNN", 'N', EnigmaticItems.etheriumNugget);
+        shapeless(ev, new ItemStack(EnigmaticItems.etheriumNugget, 9), 20.0F, EnigmaticItems.etheriumIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumIngot, 1), 140.0F, "SS ", "GG ", 'S', EnigmaticItems.etheriumScraps, 'G', Item.ingotMithril);
+        shaped(ev, new ItemStack(EnigmaticItems.astralBlock, 1), 80.0F, "AA", "AA", 'A', EnigmaticItems.astralDust);
+        shapeless(ev, new ItemStack(EnigmaticItems.astralDust, 4), 20.0F, EnigmaticItems.astralBlock);
+
+        // Base Materials + NEW Soul Dust Recipe!
+        shaped(ev, new ItemStack(EnigmaticItems.ironRing, 1), 80.0F, "NIN", "I I", "NIN", 'I', Item.ingotIron, 'N', Item.ironNugget);
+        shaped(ev, new ItemStack(EnigmaticItems.goldenRing, 1), 100.0F, "NGN", "IRI", "NGN", 'G', Item.ingotGold, 'N', Item.goldNugget, 'I', Item.ingotSilver, 'R', EnigmaticItems.ironRing);
+        shaped(ev, new ItemStack(EnigmaticItems.thiccScroll, 2), 60.0F, "PSP", "PFP", "PSP", 'P', Item.paper, 'S', Item.silk, 'F', Item.feather);
+        shaped(ev, new ItemStack(EnigmaticItems.darkestScroll, 1), 120.0F, "IOI", "OSO", "IOI", 'I', new ItemStack(Item.dyePowder, 1, 0), 'O', Block.obsidian, 'S', EnigmaticItems.thiccScroll);
+        shaped(ev, new ItemStack(EnigmaticItems.enderRod, 2), 120.0F, "  P", " B ", "O  ", 'P', Item.enderPearl, 'B', Item.blazeRod, 'O', Block.obsidian);
+        shaped(ev, new ItemStack(EnigmaticItems.astralDust, 2), 120.0F, "GQG", "EPE", "GQG", 'G', Item.glowstone, 'Q', Item.netherQuartz, 'E', Item.shardEmerald, 'P', Item.blazePowder);
+        // 灵魂粉 (soul_dust) added crafting recipe!
+        shapeless(ev, new ItemStack(EnigmaticItems.soulDust, 2), 80.0F, Block.slowSand, Block.slowSand, Item.blazePowder, Item.glowstone);
+        shaped(ev, new ItemStack(EnigmaticItems.earthHeart, 1), 160.0F, "FFF", "FEF", "FFF", 'F', EnigmaticItems.earthHeartFragment, 'E', Item.emerald);
+        shaped(ev, new ItemStack(EnigmaticItems.earthHeart, 1), 180.0F, "OMO", "EDE", "OMO", 'O', Block.obsidian, 'M', Item.ingotAncientMetal, 'E', Item.emerald, 'D', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.twistedHeart, 1), 200.0F, "VSV", "EHE", "VSV", 'V', EnigmaticItems.evilEssence, 'S', EnigmaticItems.soulDust, 'E', Item.eyeOfEnder, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.pureHeart, 1), 240.0F, "GCG", "IHI", "GCG", 'G', Item.ingotGold, 'C', EnigmaticItems.sacredCrystal, 'I', EnigmaticItems.ichorDroplet, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.evilIngot, 1), 220.0F, "VSV", "EAE", "VSV", 'V', EnigmaticItems.evilEssence, 'S', EnigmaticItems.soulDust, 'E', EnigmaticItems.etheriumScraps, 'A', Item.ingotAdamantium);
+        shaped(ev, new ItemStack(EnigmaticItems.cosmicHeart, 1), 300.0F, "AEA", "SNS", "AEA", 'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumIngot, 'S', Item.netherStar, 'N', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.abyssalHeart, 1), 320.0F, "VEV", "CHC", "VEV", 'V', EnigmaticItems.evilIngot, 'E', Item.eyeOfEnder, 'C', EnigmaticItems.cosmicHeart, 'H', EnigmaticItems.twistedHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.ichorDroplet, 2), 180.0F, "GTG", "GBG", "GTG", 'G', Item.ingotGold, 'T', Item.ghastTear, 'B', Item.blazePowder);
+        shaped(ev, new ItemStack(EnigmaticItems.sacredCrystal, 1), 220.0F, "IDI", "ENE", "IDI", 'I', EnigmaticItems.ichorDroplet, 'D', Item.diamond, 'E', Item.emerald, 'N', Item.netherQuartz);
+
+        // Rings (9)
+        shaped(ev, new ItemStack(EnigmaticItems.magnetRing, 1), 120.0F, " L ", "IRI", " C ", 'L', new ItemStack(Item.dyePowder, 1, 4), 'I', Item.ingotIron, 'R', EnigmaticItems.ironRing, 'C', Item.redstone);
+        shaped(ev, new ItemStack(EnigmaticItems.superMagnetRing, 1), 180.0F, "GEG", "PRP", "GDG", 'G', Item.ingotGold, 'E', Item.eyeOfEnder, 'P', Item.enderPearl, 'R', EnigmaticItems.magnetRing, 'D', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.enderRing, 1), 160.0F, "OEO", "GRG", "OCO", 'O', Block.obsidian, 'E', Item.eyeOfEnder, 'G', Item.ingotGold, 'R', EnigmaticItems.goldenRing, 'C', Block.enderChest);
+        shaped(ev, new ItemStack(EnigmaticItems.desolationRing, 1), 240.0F, "VSV", "HRH", "VSV", 'V', EnigmaticItems.evilIngot, 'S', EnigmaticItems.soulDust, 'H', EnigmaticItems.twistedHeart, 'R', EnigmaticItems.goldenRing);
+        shaped(ev, new ItemStack(EnigmaticItems.quartzRing, 1), 130.0F, " Q ", "QRQ", " L ", 'Q', Item.netherQuartz, 'R', EnigmaticItems.goldenRing, 'L', new ItemStack(Item.dyePowder, 1, 4));
+        shaped(ev, new ItemStack(EnigmaticItems.avariceRing, 1), 200.0F, "EEE", "GRG", "DDD", 'E', Item.emerald, 'G', Block.blockGold, 'R', EnigmaticItems.goldenRing, 'D', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.earthPromise, 1), 220.0F, "MEM", "HRH", "MDM", 'M', Item.ingotMithril, 'E', EnigmaticItems.etheriumIngot, 'H', EnigmaticItems.earthHeart, 'R', EnigmaticItems.goldenRing, 'D', Item.diamond);
+
+        // Amulets (7) & Majestic / Chaos Elytras (incorporating Elytra mod's ELYTRA!)
+        shaped(ev, new ItemStack(EnigmaticItems.unwitnessedAmulet, 1), 140.0F, " S ", "GDG", " R ", 'S', Item.silk, 'G', Item.ingotGold, 'D', Item.diamond, 'R', EnigmaticItems.goldenRing);
+        shapeless(ev, new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 0), 40.0F, EnigmaticItems.enigmaticAmulet, Item.blazePowder);
+        shapeless(ev, new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 1), 40.0F, EnigmaticItems.enigmaticAmulet, Item.feather);
+        shapeless(ev, new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 2), 40.0F, EnigmaticItems.enigmaticAmulet, Item.enderPearl);
+        shapeless(ev, new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 3), 40.0F, EnigmaticItems.enigmaticAmulet, Item.ghastTear);
+        shapeless(ev, new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 4), 40.0F, EnigmaticItems.enigmaticAmulet, Item.emerald);
+        shapeless(ev, new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 5), 40.0F, EnigmaticItems.enigmaticAmulet, EnigmaticItems.evilEssence);
+        shapeless(ev, new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 6), 40.0F, EnigmaticItems.enigmaticAmulet, Item.netherQuartz);
+
+        shaped(ev, new ItemStack(EnigmaticItems.ascensionAmulet, 1), 320.0F, "ECE", "MAM", "EHE",
+                'E', EnigmaticItems.etheriumIngot, 'C', EnigmaticItems.cosmicHeart, 'M', topMetal,
+                'A', EnigmaticItems.unwitnessedAmulet, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.eldritchAmulet, 1), 360.0F, "VAV", "EUE", "VHV",
+                'V', EnigmaticItems.evilIngot, 'A', EnigmaticItems.abyssalHeart, 'E', EnigmaticItems.etheriumIngot,
+                'U', EnigmaticItems.ascensionAmulet, 'H', EnigmaticItems.twistedHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.deceptionAmulet, 1), 160.0F, "GFG", "SAS", "GEG",
+                'G', Item.ingotGold, 'F', Item.fermentedSpiderEye, 'S', EnigmaticItems.soulDust,
+                'A', EnigmaticItems.unwitnessedAmulet, 'E', Item.emerald);
+        shaped(ev, new ItemStack(EnigmaticItems.insignia, 1), 200.0F, "GDG", "IHI", "GEG",
+                'G', Item.ingotGold, 'D', Item.diamond, 'I', EnigmaticItems.ichorDroplet,
+                'H', EnigmaticItems.earthHeart, 'E', Item.emerald);
+        shaped(ev, new ItemStack(EnigmaticItems.despairInsignia, 1), 240.0F, "VTV", "SIS", "VTV",
+                'V', EnigmaticItems.evilIngot, 'T', EnigmaticItems.twistedHeart, 'S', EnigmaticItems.soulDust,
+                'I', EnigmaticItems.insignia);
+
+        // 壮丽鞘翅 (enigmatic_elytra): explicitly includes Elytra mod's ELYTRA ('X')!
+        shaped(ev, new ItemStack(EnigmaticItems.enigmaticElytra, 1), 300.0F, "GAG", "EXE", "DND",
+                'G', Item.ghastTear, 'A', EnigmaticItems.angelBlessing, 'E', EnigmaticItems.etheriumIngot,
+                'X', baseElytra, 'D', EnigmaticItems.astralDust, 'N', EnigmaticItems.eyeOfNebula);
+        // 混沌之傲 (chaos_elytra): crafted from Elytra or Majestic Elytra
+        shaped(ev, new ItemStack(EnigmaticItems.chaosElytra, 1), 380.0F, "CWC", "VXE", "DPD",
+                'C', EnigmaticItems.cosmicHeart, 'W', EnigmaticItems.abyssalHeart, 'V', EnigmaticItems.evilIngot,
+                'X', EnigmaticItems.enigmaticElytra, 'E', EnigmaticItems.evilIngot,
+                'D', EnigmaticItems.evilEssence, 'P', EnigmaticItems.voidPearl);
+        shaped(ev, new ItemStack(EnigmaticItems.chaosElytra, 1), 380.0F, "CWC", "VXV", "DPD",
+                'C', EnigmaticItems.cosmicHeart, 'W', EnigmaticItems.abyssalHeart, 'V', EnigmaticItems.evilIngot,
+                'X', baseElytra, 'D', EnigmaticItems.evilEssence, 'P', EnigmaticItems.voidPearl);
+
+        // 14 Spellstones
+        shaped(ev, new ItemStack(EnigmaticItems.golemHeart, 1), 180.0F, "OMO", "MHM", "OIO",
+                'O', Block.obsidian, 'M', Item.ingotAncientMetal, 'H', EnigmaticItems.earthHeart, 'I', Block.blockIron);
+        shaped(ev, new ItemStack(EnigmaticItems.blazingCore, 1), 180.0F, "BMB", "RHR", "BGB",
+                'B', Item.blazePowder, 'M', Item.magmaCream, 'R', Item.blazeRod, 'H', EnigmaticItems.earthHeart, 'G', Item.ingotGold);
+        shaped(ev, new ItemStack(EnigmaticItems.oceanStone, 1), 180.0F, "LFL", "DHD", "LEL",
+                'L', new ItemStack(Item.dyePowder, 1, 4), 'F', Item.fishRaw, 'D', Item.diamond, 'H', EnigmaticItems.earthHeart, 'E', Item.emerald);
+        shaped(ev, new ItemStack(EnigmaticItems.angelBlessing, 1), 180.0F, "FGF", "QHQ", "FEF",
+                'F', Item.feather, 'G', Item.ingotGold, 'Q', Item.netherQuartz, 'H', EnigmaticItems.earthHeart, 'E', Item.ghastTear);
+        shaped(ev, new ItemStack(EnigmaticItems.eyeOfNebula, 1), 220.0F, "APA", "EHE", "APA",
+                'A', EnigmaticItems.astralDust, 'P', Item.enderPearl, 'E', Item.eyeOfEnder, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.voidPearl, 1), 260.0F, "OAO", "ENE", "OVO",
+                'O', Block.obsidian, 'A', EnigmaticItems.astralDust, 'E', Item.eyeOfEnder, 'N', EnigmaticItems.eyeOfNebula, 'V', EnigmaticItems.evilEssence);
+        shaped(ev, new ItemStack(EnigmaticItems.theCube, 1), 380.0F, "ECE", "GBO", "AVA",
+                'E', EnigmaticItems.etheriumIngot, 'C', EnigmaticItems.cosmicHeart, 'G', EnigmaticItems.golemHeart,
+                'B', EnigmaticItems.blazingCore, 'O', EnigmaticItems.oceanStone, 'A', EnigmaticItems.angelBlessing, 'V', EnigmaticItems.voidPearl);
+        shaped(ev, new ItemStack(EnigmaticItems.lostEngine, 1), 200.0F, "MRM", "GHG", "MPM",
+                'M', Item.ingotMithril, 'R', Block.blockRedstone, 'G', Item.ingotGold, 'H', EnigmaticItems.earthHeart, 'P', Block.pistonBase);
+        shaped(ev, new ItemStack(EnigmaticItems.forgottenIce, 1), 180.0F, "ISI", "DHD", "ISI",
+                'I', Block.ice, 'S', Block.blockSnow, 'D', Item.diamond, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.revivalLeaf, 1), 180.0F, "VEV", "AHA", "VGV",
+                'V', Block.vine, 'E', Item.emerald, 'A', Item.appleGold, 'H', EnigmaticItems.earthHeart, 'G', Item.speckledMelon);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumCore, 1), 280.0F, "EAE", "CHC", "EME",
+                'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.astralDust, 'C', EnigmaticItems.cosmicHeart,
+                'H', EnigmaticItems.earthHeart, 'M', topMetal);
+        shaped(ev, new ItemStack(EnigmaticItems.illusionLantern, 1), 200.0F, "GSG", "LHL", "GAG",
+                'G', Item.ingotGold, 'S', EnigmaticItems.soulDust, 'L', Block.glowStone, 'H', EnigmaticItems.earthHeart, 'A', EnigmaticItems.astralDust);
+        shaped(ev, new ItemStack(EnigmaticItems.primevalCube, 1), 420.0F, "EAE", "LCR", "PIP",
+                'E', EnigmaticItems.etheriumBlock, 'A', EnigmaticItems.abyssalHeart, 'L', EnigmaticItems.lostEngine,
+                'C', EnigmaticItems.theCube, 'R', EnigmaticItems.revivalLeaf, 'P', topMetal, 'I', EnigmaticItems.etheriumCore);
+        shaped(ev, new ItemStack(EnigmaticItems.enigmaticItem, 1), 500.0F, "BCB", "NPN", "EAE",
+                'B', EnigmaticItems.etheriumBlock, 'C', EnigmaticItems.cosmicHeart, 'N', Item.netherStar,
+                'P', EnigmaticItems.primevalCube, 'E', EnigmaticItems.evilIngot, 'A', EnigmaticItems.abyssalHeart);
+
+        // 14 Scrolls
+        shaped(ev, new ItemStack(EnigmaticItems.xpScroll, 1), 120.0F, "EGE", "LSL", "EGE",
+                'E', Item.emerald, 'G', Item.ingotGold, 'L', new ItemStack(Item.dyePowder, 1, 4), 'S', EnigmaticItems.thiccScroll);
+        shaped(ev, new ItemStack(EnigmaticItems.cursedXpScroll, 1), 200.0F, "VSV", "DXD", "VHV",
+                'V', EnigmaticItems.evilEssence, 'S', EnigmaticItems.soulDust, 'D', EnigmaticItems.darkestScroll,
+                'X', EnigmaticItems.xpScroll, 'H', EnigmaticItems.twistedHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.escapeScroll, 1), 140.0F, "PEP", "GSC", "PEP",
+                'P', Item.enderPearl, 'E', Item.feather, 'G', Item.ghastTear, 'S', EnigmaticItems.thiccScroll, 'C', Item.compass);
+        shaped(ev, new ItemStack(EnigmaticItems.heavenScroll, 1), 180.0F, "FGF", "ASA", "FQF",
+                'F', Item.feather, 'G', Item.ingotGold, 'A', EnigmaticItems.astralDust, 'S', EnigmaticItems.thiccScroll, 'Q', Item.ghastTear);
+        shaped(ev, new ItemStack(EnigmaticItems.fabulousScroll, 1), 280.0F, "AEA", "CHC", "AFA",
+                'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumIngot, 'C', EnigmaticItems.cosmicHeart,
+                'H', EnigmaticItems.heavenScroll, 'F', Item.netherStar);
+        shaped(ev, new ItemStack(EnigmaticItems.cursedScroll, 1), 220.0F, "VTV", "SDS", "VEV",
+                'V', EnigmaticItems.evilEssence, 'T', EnigmaticItems.twistedHeart, 'S', EnigmaticItems.soulDust,
+                'D', EnigmaticItems.darkestScroll, 'E', EnigmaticItems.evilIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.avariceScroll, 1), 180.0F, "GEG", "DSD", "GEG",
+                'G', Item.ingotGold, 'E', Item.emerald, 'D', EnigmaticItems.darkestScroll, 'S', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.cosmicScroll, 1), 260.0F, "AEA", "CSC", "AEA",
+                'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumIngot, 'C', EnigmaticItems.cosmicHeart, 'S', EnigmaticItems.thiccScroll);
+        shaped(ev, new ItemStack(EnigmaticItems.nightScroll, 1), 160.0F, "OSO", "EDE", "OVO",
+                'O', Block.obsidian, 'S', EnigmaticItems.soulDust, 'E', Item.spiderEye, 'D', EnigmaticItems.darkestScroll, 'V', EnigmaticItems.evilEssence);
+        shaped(ev, new ItemStack(EnigmaticItems.survivorScroll, 1), 120.0F, "LBL", "ASA", "LML",
+                'L', Item.leather, 'B', Item.bread, 'A', Item.appleRed, 'S', EnigmaticItems.thiccScroll, 'M', Item.beefCooked);
+        shaped(ev, new ItemStack(EnigmaticItems.explorerScroll, 1), 130.0F, "FCF", "BSB", "FMF",
+                'F', Item.feather, 'C', Item.compass, 'B', Item.bootsLeather, 'S', EnigmaticItems.thiccScroll, 'M', Item.map);
+        shaped(ev, new ItemStack(EnigmaticItems.hunterScroll, 1), 140.0F, "FAF", "BSB", "FAF",
+                'F', Item.feather, 'A', Item.arrowIron, 'B', Item.bow, 'S', EnigmaticItems.thiccScroll);
+        shaped(ev, new ItemStack(EnigmaticItems.thunderScroll, 1), 200.0F, "AMA", "QSQ", "AEA",
+                'A', EnigmaticItems.astralDust, 'M', Item.ingotMithril, 'Q', Item.netherQuartz, 'S', EnigmaticItems.thiccScroll, 'E', Item.emerald);
+        shaped(ev, new ItemStack(EnigmaticItems.violenceScroll, 1), 200.0F, "VAV", "SDS", "VHV",
+                'V', EnigmaticItems.evilEssence, 'A', Item.axeIron, 'S', EnigmaticItems.soulDust,
+                'D', EnigmaticItems.darkestScroll, 'H', EnigmaticItems.twistedHeart);
+
+        // 8 Emblems / Charms
+        shaped(ev, new ItemStack(EnigmaticItems.monsterCharm, 1), 160.0F, "GSG", "BHB", "GIG",
+                'G', Item.ingotGold, 'S', Item.swordIron, 'B', Item.bone, 'H', EnigmaticItems.earthHeart, 'I', EnigmaticItems.soulDust);
+        shaped(ev, new ItemStack(EnigmaticItems.miningCharm, 1), 160.0F, "GPG", "EHE", "GDG",
+                'G', Item.ingotGold, 'P', Item.pickaxeAncientMetal, 'E', Item.emerald, 'H', EnigmaticItems.earthHeart, 'D', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.berserkCharm, 1), 220.0F, "VBV", "MHT", "VBV",
+                'V', EnigmaticItems.evilEssence, 'B', Item.blazePowder, 'M', EnigmaticItems.monsterCharm, 'H', EnigmaticItems.twistedHeart, 'T', EnigmaticItems.evilIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.hellBladeCharm, 1), 220.0F, "BRB", "VHV", "BIB",
+                'B', Item.blazePowder, 'R', Item.blazeRod, 'V', EnigmaticItems.evilEssence, 'H', EnigmaticItems.twistedHeart, 'I', EnigmaticItems.ichorDroplet);
+        shaped(ev, new ItemStack(EnigmaticItems.scorchedCharm, 1), 180.0F, "BMB", "QHQ", "BGB",
+                'B', Item.blazeRod, 'M', Item.magmaCream, 'Q', Item.netherQuartz, 'H', EnigmaticItems.earthHeart, 'G', Item.ingotGold);
+        shaped(ev, new ItemStack(EnigmaticItems.adventureCharm, 1), 220.0F, "MEM", "AHA", "MDM",
+                'M', Item.ingotMithril, 'E', EnigmaticItems.explorerScroll, 'A', EnigmaticItems.astralDust, 'H', EnigmaticItems.earthHeart, 'D', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.forgerGem, 1), 180.0F, "MAM", "DHD", "MMM",
+                'M', Item.ingotMithril, 'A', EnigmaticItems.mendingMixture, 'D', Item.diamond, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.forgerCrystal, 1), 300.0F, "EAE", "CFC", "EME",
+                'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.astralDust, 'C', EnigmaticItems.cosmicHeart,
+                'F', EnigmaticItems.forgerGem, 'M', topMetal);
+
+        // Etherium Armor & Tools + Astral Breaker
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumHelmet, 1), 260.0F, "EEE", "E E", 'E', EnigmaticItems.etheriumIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumChestplate, 1), 320.0F, "E E", "EEE", "EEE", 'E', EnigmaticItems.etheriumIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumLeggings, 1), 300.0F, "EEE", "E E", "E E", 'E', EnigmaticItems.etheriumIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumBoots, 1), 240.0F, "E E", "E E", 'E', EnigmaticItems.etheriumIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumPickaxe, 1), 260.0F, "EEE", " R ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumAxe, 1), 260.0F, "EE ", "ER ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumShovel, 1), 220.0F, " E ", " R ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumSword, 1), 260.0F, " E ", " E ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumScythe, 1), 260.0F, "EEE", "  R", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.astralBreaker, 1), 400.0F, "ACA", "PSA", " R ",
+                'A', EnigmaticItems.astralBlock, 'C', EnigmaticItems.cosmicHeart, 'P', EnigmaticItems.etheriumPickaxe,
+                'S', EnigmaticItems.etheriumShovel, 'R', EnigmaticItems.etheriumAxe);
+
+        // Legendary Weapons, Tomes, Bow & Extradimensional Scepter (removed quartz_scepter & annihilating_sword)
+        shapeless(ev, new ItemStack(EnigmaticItems.theAcknowledgment, 1), 20.0F, Item.book, Item.goldNugget);
+        shaped(ev, new ItemStack(EnigmaticItems.theTwist, 1), 240.0F, "VTV", "DBD", "VSV",
+                'V', EnigmaticItems.evilEssence, 'T', EnigmaticItems.twistedHeart, 'D', EnigmaticItems.darkestScroll,
+                'B', EnigmaticItems.theAcknowledgment, 'S', EnigmaticItems.soulDust);
+        shaped(ev, new ItemStack(EnigmaticItems.theInfinitum, 1), 380.0F, "EAE", "CTC", "VIV",
+                'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.abyssalHeart, 'C', EnigmaticItems.cosmicHeart,
+                'T', EnigmaticItems.theTwist, 'V', EnigmaticItems.evilIngot, 'I', topMetal);
+        shaped(ev, new ItemStack(EnigmaticItems.theBless, 1), 340.0F, "SCS", "PBP", "IEI",
+                'S', EnigmaticItems.sacredCrystal, 'C', EnigmaticItems.cosmicHeart, 'P', EnigmaticItems.pureHeart,
+                'B', EnigmaticItems.theAcknowledgment, 'I', EnigmaticItems.ichorDroplet, 'E', EnigmaticItems.etheriumIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.falseJustice, 1), 320.0F, "VSV", "TBT", "VEV",
+                'V', EnigmaticItems.evilIngot, 'S', EnigmaticItems.sacredCrystal, 'T', EnigmaticItems.twistedHeart,
+                'B', Item.book, 'E', EnigmaticItems.etheriumIngot);
+        shaped(ev, new ItemStack(EnigmaticItems.forbiddenAxe, 1), 260.0F, "AA ", "AR ", " V ",
+                'A', Item.ingotAdamantium, 'R', EnigmaticItems.enderRod, 'V', EnigmaticItems.evilEssence);
+        shaped(ev, new ItemStack(EnigmaticItems.enderSlayer, 1), 220.0F, " O ", "OEO", " R ",
+                'O', Block.obsidian, 'E', Item.eyeOfEnder, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.eldritchPan, 1), 280.0F, "VVV", "VHV", " R ",
+                'V', EnigmaticItems.evilIngot, 'H', EnigmaticItems.abyssalHeart, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.theJudgement, 1), 320.0F, " E ", "SES", " R ",
+                'E', EnigmaticItems.etheriumIngot, 'S', EnigmaticItems.sacredCrystal, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.infernalShield, 1), 260.0F, "OBO", "VHV", "OIO",
+                'O', Block.obsidian, 'B', EnigmaticItems.blazingCore, 'V', EnigmaticItems.evilIngot,
+                'H', EnigmaticItems.twistedHeart, 'I', Item.ingotMithril);
+        shaped(ev, new ItemStack(EnigmaticItems.disasterSword, 1), 320.0F, " V ", "VTV", " R ",
+                'V', EnigmaticItems.evilIngot, 'T', EnigmaticItems.twistedHeart, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.dragonBow, 1), 340.0F, " ES", "CRS", " ES",
+                'E', EnigmaticItems.etheriumIngot, 'S', Item.silk, 'C', EnigmaticItems.cosmicHeart, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.astralSpear, 1), 300.0F, " AE", " RA", "R  ",
+                'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.ichorSpear, 1), 260.0F, " IG", " RI", "R  ",
+                'I', EnigmaticItems.ichorDroplet, 'G', Item.ingotMithril, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.evilDagger, 1), 220.0F, " Q ", "QXQ", " R ",
+                'Q', EnigmaticItems.evilEssence, 'X', EnigmaticItems.evilIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.extradimensionalScepter, 1), 280.0F, " AE", " QK", "R  ",
+                'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumIngot, 'Q', Block.blockNetherQuartz,
+                'K', EnigmaticItems.extradimensionalEye, 'R', EnigmaticItems.enderRod);
+
+        // Consumables, Transposers & Utility Relics (removed curse_transposer, updated animal_guidebook & antique_bag!)
+        shaped(ev, new ItemStack(EnigmaticItems.forbiddenFruit, 1), 240.0F, "VSV", "NAN", "VTV",
+                'V', EnigmaticItems.evilEssence, 'S', EnigmaticItems.soulDust, 'N', Item.netherStalkSeeds,
+                'A', Item.appleGold, 'T', EnigmaticItems.twistedHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.redemptionPotion, 1), 240.0F, " G ", "IPI", " T ",
+                'G', Item.ghastTear, 'I', EnigmaticItems.ichorDroplet, 'P', Item.potion, 'T', Item.emerald);
+        shaped(ev, new ItemStack(EnigmaticItems.unholyGrail, 1), 260.0F, "G G", "GVG", " T ",
+                'G', Item.ingotGold, 'V', EnigmaticItems.evilEssence, 'T', EnigmaticItems.twistedHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.astralFruit, 1), 280.0F, "AAA", "ECE", "AGA",
+                'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumNugget, 'C', Item.appleGold, 'G', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.ichorBottle, 1), 200.0F, " I ", "IBI", " G ",
+                'I', EnigmaticItems.ichorDroplet, 'B', Item.glassBottle, 'G', Item.goldNugget);
+        shapeless(ev, new ItemStack(EnigmaticItems.twistedPotion, 1), 120.0F, Item.glassBottle, EnigmaticItems.evilEssence, Item.blazePowder);
+        shapeless(ev, new ItemStack(EnigmaticItems.blessPotion, 1), 160.0F, EnigmaticItems.ichorBottle, EnigmaticItems.sacredCrystal);
+        shapeless(ev, new ItemStack(EnigmaticItems.astralPotion, 1), 160.0F, Item.glassBottle, EnigmaticItems.astralDust, Item.glowstone);
+        shapeless(ev, new ItemStack(EnigmaticItems.ichorCurseBottle, 1), 160.0F, EnigmaticItems.ichorBottle, EnigmaticItems.evilEssence);
+        shapeless(ev, new ItemStack(EnigmaticItems.ichoroot, 2), 100.0F, Item.goldenCarrot, EnigmaticItems.ichorDroplet);
+        shapeless(ev, new ItemStack(EnigmaticItems.astralPotato, 2), 100.0F, Item.bakedPotato, EnigmaticItems.astralDust);
+
+        shaped(ev, new ItemStack(EnigmaticItems.voidTome, 1), 280.0F, "OVO", "ABA", "OVO",
+                'O', Block.obsidian, 'V', EnigmaticItems.evilIngot, 'A', EnigmaticItems.astralDust, 'B', Item.book);
+        shaped(ev, new ItemStack(EnigmaticItems.soulCompass, 1), 140.0F, " S ", "SCS", " S ",
+                'S', EnigmaticItems.soulDust, 'C', Item.compass);
+        shaped(ev, new ItemStack(EnigmaticItems.cursedStone, 1), 200.0F, "ONO", "NSN", "ONO",
+                'O', Block.obsidian, 'N', Block.netherrack, 'S', EnigmaticItems.soulDust);
+        shaped(ev, new ItemStack(EnigmaticItems.blessStone, 1), 320.0F, "SCS", "IPI", "SCS",
+                'S', EnigmaticItems.sacredCrystal, 'C', EnigmaticItems.cosmicHeart, 'I', EnigmaticItems.ichorDroplet, 'P', EnigmaticItems.pureHeart);
+        shapeless(ev, new ItemStack(EnigmaticItems.recallPotion, 2), 100.0F, Item.glassBottle, Item.enderPearl, EnigmaticItems.astralDust);
+        shaped(ev, new ItemStack(EnigmaticItems.twistedMirror, 1), 220.0F, "VGV", "GPG", "VTV",
+                'V', EnigmaticItems.evilEssence, 'G', Block.thinGlass, 'P', EnigmaticItems.recallPotion, 'T', EnigmaticItems.twistedHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.mendingMixture, 2), 160.0F, " A ", "EGB", " D ",
+                'A', EnigmaticItems.astralDust, 'E', Item.emerald, 'G', Item.glassBottle, 'B', Item.blazePowder, 'D', Item.diamond);
+        shaped(ev, new ItemStack(EnigmaticItems.enchantmentTransposer, 1), 140.0F, " L ", "GBG", " P ",
+                'L', new ItemStack(Item.dyePowder, 1, 4), 'G', Item.goldNugget, 'B', Item.book, 'P', Item.blazePowder);
+        shaped(ev, new ItemStack(EnigmaticItems.blessAmplifier, 1), 280.0F, "SCS", "IBI", "AEA",
+                'S', EnigmaticItems.sacredCrystal, 'C', EnigmaticItems.astralDust, 'I', EnigmaticItems.ichorDroplet,
+                'B', Item.book, 'A', Item.diamond, 'E', EnigmaticItems.etheriumNugget);
+        shaped(ev, new ItemStack(EnigmaticItems.infinimeal, 1), 160.0F, "BEB", "EHE", "BEB",
+                'B', new ItemStack(Item.dyePowder, 1, 15), 'E', Item.emerald, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.megaSponge, 1), 160.0F, "WGW", "EHE", "WGW",
+                'W', Block.cloth, 'G', Item.ingotGold, 'E', Item.enderPearl, 'H', EnigmaticItems.earthHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.voidStone, 1), 120.0F, "OOO", "OEO", "OOO",
+                'O', Block.obsidian, 'E', Item.enderPearl);
+        shaped(ev, new ItemStack(EnigmaticItems.extradimensionalEye, 1), 160.0F, " G ", "APA", " G ",
+                'G', Item.ingotGold, 'A', EnigmaticItems.astralDust, 'P', Item.eyeOfEnder);
+        shaped(ev, new ItemStack(EnigmaticItems.enchanterPearl, 1), 220.0F, "VAV", "EPE", "VLV",
+                'V', EnigmaticItems.evilEssence, 'A', EnigmaticItems.astralDust, 'E', Item.emerald,
+                'P', Item.enderPearl, 'L', new ItemStack(Item.dyePowder, 1, 4));
+        shaped(ev, new ItemStack(EnigmaticItems.guardianHeart, 1), 220.0F, "DED", "FOF", "DED",
+                'D', Item.diamond, 'E', Item.emerald, 'F', Item.fishRaw, 'O', EnigmaticItems.oceanStone);
+        shaped(ev, new ItemStack(EnigmaticItems.totemOfMalice, 1), 240.0F, "VEV", "GHT", " V ",
+                'V', EnigmaticItems.evilIngot, 'E', Item.emerald, 'G', Item.ingotGold, 'H', EnigmaticItems.twistedHeart, 'T', EnigmaticItems.soulDust);
+
+        // 兽友指南 (animal_guidebook): carrot replaced with potato!
+        shapeless(ev, new ItemStack(EnigmaticItems.animalGuidebook, 1), 60.0F, Item.book, Item.wheat, Item.potato, Item.feather);
+        shaped(ev, new ItemStack(EnigmaticItems.odeToLiving, 1), 180.0F, "GEG", "IHI", "GAG",
+                'G', Item.ingotGold, 'E', Item.emerald, 'I', EnigmaticItems.ichorDroplet, 'H', EnigmaticItems.earthHeart, 'A', EnigmaticItems.animalGuidebook);
+        shapeless(ev, new ItemStack(EnigmaticItems.hunterGuidebook, 1), 80.0F, Item.book, Item.bone, Item.beefRaw, Item.arrowIron);
+        shaped(ev, new ItemStack(EnigmaticItems.sanguinaryHandbook, 1), 200.0F, "VSV", "BHB", "VTV",
+                'V', EnigmaticItems.evilEssence, 'S', EnigmaticItems.soulDust, 'B', Item.blazePowder,
+                'H', EnigmaticItems.hunterGuidebook, 'T', EnigmaticItems.twistedHeart);
+
+        // 古旧书袋 (antique_bag): added crafting recipe!
+        shaped(ev, new ItemStack(EnigmaticItems.antiqueBag, 1), 120.0F, "SLS", "LBL", "LGL",
+                'S', Item.silk, 'L', Item.leather, 'B', Item.book, 'G', Item.goldNugget);
+
+        // Dynamic recipes: 1 = Mending Mixture, 2 = Enchantment Transposer, 3 = Bless Amplifier
+        CraftingManager.getInstance().getRecipeList().add(new DynamicEnigmaticRecipe(1));
+        CraftingManager.getInstance().getRecipeList().add(new DynamicEnigmaticRecipe(2));
+        CraftingManager.getInstance().getRecipeList().add(new DynamicEnigmaticRecipe(3));
+    }
+
+    private static void shaped(RecipeRegistryEvent ev, ItemStack out, float diff, Object... args) {
+        ev.registerShapedRecipe(out, false, args).difficulty(diff);
+    }
+
+    private static void shapeless(RecipeRegistryEvent ev, ItemStack out, float diff, Object... args) {
+        ev.registerShapelessRecipe(out, false, args).difficulty(diff);
+    }
+
+    public static class DynamicEnigmaticRecipe implements IRecipe {
+        public final int mode; // 1 = Mending Mixture, 2 = Enchantment Transposer, 3 = Bless Amplifier
+        private float difficulty = 25.0F;
+        private int[] skillsets = null;
+        private Material benchMat = null;
+
+        public DynamicEnigmaticRecipe(int mode) {
+            this.mode = mode;
+        }
+
+        private ItemStack[] extractPair(InventoryCrafting inv) {
+            ItemStack catalyst = null;
+            ItemStack target = null;
+            for (int i = 0; i < inv.getSizeInventory(); i++) {
+                ItemStack s = inv.getStackInSlot(i);
+                if (s == null) continue;
+                boolean isCat = (mode == 1 && s.itemID == EnigmaticItems.mendingMixture.itemID)
+                        || (mode == 2 && s.itemID == EnigmaticItems.enchantmentTransposer.itemID)
+                        || (mode == 3 && s.itemID == EnigmaticItems.blessAmplifier.itemID);
+                if (isCat && catalyst == null) {
+                    catalyst = s;
+                } else if (target == null) {
+                    target = s;
+                } else {
+                    return null;
+                }
+            }
+            if (catalyst == null || target == null) return null;
+            return new ItemStack[]{catalyst, target};
+        }
+
+        @Override
+        public boolean matches(InventoryCrafting inv, World world) {
+            ItemStack[] pair = extractPair(inv);
+            if (pair == null) return false;
+            ItemStack target = pair[1];
+            if (mode == 1) return target.isItemDamaged();
+            if (mode == 2) {
+                return target.itemID != Item.enchantedBook.itemID
+                        && !EnchantmentHelper.getEnchantmentsMap(target).isEmpty();
+            }
+            if (mode == 3) {
+                Map<?, ?> m = target.itemID == Item.enchantedBook.itemID
+                        ? EnchantmentHelper.getStoredEnchantmentsMap(target)
+                        : EnchantmentHelper.getEnchantmentsMap(target);
+                return m != null && !m.isEmpty();
+            }
+            return false;
+        }
+
+        @Override
+        public CraftingResult getCraftingResult(InventoryCrafting inv) {
+            ItemStack[] pair = extractPair(inv);
+            if (pair == null) return null;
+            ItemStack targetCopy = pair[1].copy();
+            targetCopy.stackSize = 1;
+            ItemStack resultStack = null;
+            if (mode == 1) {
+                targetCopy.setItemDamage(0);
+                resultStack = targetCopy;
+            } else if (mode == 2) {
+                resultStack = EnigmaticCore.extractOneEnchantmentInPlace(targetCopy);
+            } else if (mode == 3) {
+                if (EnigmaticCore.amplifyHighestEnchantmentInPlace(targetCopy)) {
+                    resultStack = targetCopy;
+                }
+            }
+            if (resultStack == null) return null;
+            return new CraftingResult(resultStack, this.difficulty, this.skillsets, this).setExperienceCostExempt();
+        }
+
+        @Override public int getRecipeSize() { return 2; }
+        @Override public ItemStack getRecipeOutput() {
+            return mode == 2 ? new ItemStack(Item.enchantedBook) : new ItemStack(EnigmaticItems.mendingMixture);
+        }
+        @Override public ItemStack[] getComponents() { return new ItemStack[0]; }
+        @Override public IRecipe setDifficulty(float d) { this.difficulty = d; return this; }
+        @Override public IRecipe scaleDifficulty(float s) { this.difficulty *= s; return this; }
+        @Override public float getUnmodifiedDifficulty() { return this.difficulty; }
+        @Override public void setIncludeInLowestCraftingDifficultyDetermination() {}
+        @Override public boolean getIncludeInLowestCraftingDifficultyDetermination() { return false; }
+        @Override public void setSkillsets(int[] s) { this.skillsets = s; }
+        @Override public void setSkillset(int s) { this.skillsets = new int[]{s}; }
+        @Override public int[] getSkillsets() { return this.skillsets; }
+        @Override public void setMaterialToCheckToolBenchHardnessAgainst(Material m) { this.benchMat = m; }
+        @Override public Material getMaterialToCheckToolBenchHardnessAgainst() { return this.benchMat; }
+    }
+}

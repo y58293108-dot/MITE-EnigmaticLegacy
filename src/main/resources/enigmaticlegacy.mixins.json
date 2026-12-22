@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.moddedmite.enigmatic.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "EntityPlayerEnigmaticMixin",
+    "EntityPlayerElytraPostMixin",
+    "EntityLivingBaseEnigmaticMixin",
+    "EnchantmentHelperEnigmaticMixin",
+    "ItemInWorldManagerEnigmaticMixin",
+    "ItemBlockEnigmaticMixin",
+    "ContainerChestEnigmaticMixin",
+    "DamageEnigmaticMixin",
+    "SlotBaubleEnigmaticMixin",
+    "EntityEndermanEnigmaticMixin",
+    "SlotCraftingEnigmaticMixin",
+    "ChunkProviderGenerateEnigmaticMixin",
+    "ChunkProviderUnderworldEnigmaticMixin",
+    "NetServerHandlerEnigmaticMixin",
+    "InventoryBaublesEnigmaticMixin",
+    "MITEModEventsEnigmaticMixin",
+    "ContainerPlayerExpandedEnigmaticMixin",
+    "ElytraNetworkEnigmaticMixin"
+  ],
+  "client": [
+    "RenderBipedEnigmaticMixin",
+    "GameSettingsEnigmaticMixin",
+    "MinecraftKeyEnigmaticMixin",
+    "GuiIngameEnigmaticHudMixin",
+    "NetClientHandlerEnigmaticMixin",
+    "GuiPlayerExpandedEnigmaticMixin",
+    "ElytraClientHandlerEnigmaticMixin",
+    "RenderElytraEnigmaticMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
