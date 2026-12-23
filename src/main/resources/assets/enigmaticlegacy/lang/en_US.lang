@@ -147,3 +147,7 @@ key.enigmatic.spellstone=[Enigmatic] Trigger Spellstone Ability
 tile.enigmatic.astral_block.name=Sack of Astral Dust
 tile.enigmatic.etherium_block.name=Block of Etherium
 tile.enigmatic.etherium_ore.name=Etherium Ore
+item.enigmaticlegacy.enigmatic_eye_dormant.name=Dormant Eye
+item.enigmaticlegacy.enigmatic_eye_active.name=Inscrutable Eye
+item.enigmatic_eye_dormant.name=Dormant Eye
+item.enigmatic_eye_active.name=Inscrutable Eye

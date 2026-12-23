@@ -7,6 +7,7 @@ import net.minecraft.IInventory;
 import net.minecraft.ItemStack;
 import net.minecraft.Slot;
 import org.moddedmite.enigmatic.AntiqueBagHelper;
+import org.moddedmite.enigmatic.EnigmaticLootHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,6 +26,7 @@ public abstract class ContainerChestEnigmaticMixin extends Container {
     @Inject(method = "<init>(Lnet/minecraft/EntityPlayer;Lnet/minecraft/IInventory;)V", at = @At("RETURN"))
     @SuppressWarnings("unchecked")
     private void enigmatic$setupAntiqueBagSlots(EntityPlayer player, IInventory chestInv, CallbackInfo ci) {
+        EnigmaticLootHandler.onLootChestOpened(player, this.lowerChestInventory);
         if (AntiqueBagHelper.isAntiqueBagChest(this.lowerChestInventory)) {
             int limit = Math.min(AntiqueBagHelper.BAG_SIZE, this.inventorySlots.size());
             for (int i = 0; i < limit; i++) {

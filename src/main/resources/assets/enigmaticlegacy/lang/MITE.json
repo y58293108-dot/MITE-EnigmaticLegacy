@@ -147,5 +147,9 @@
   "item.enigmatic.enigmatic_amulet.3.name": "神秘护身符（品红·坚韧）",
   "item.enigmatic.enigmatic_amulet.4.name": "神秘护身符（翠绿·生机）",
   "item.enigmatic.enigmatic_amulet.5.name": "神秘护身符（玄黑·汲血）",
-  "item.enigmatic.enigmatic_amulet.6.name": "神秘护身符（湛蓝·潮汐）"
+  "item.enigmatic.enigmatic_amulet.6.name": "神秘护身符（湛蓝·潮汐）",
+  "item.enigmaticlegacy.enigmatic_eye_dormant.name": "休眠之眼",
+  "item.enigmaticlegacy.enigmatic_eye_active.name": "莫测之眼",
+  "item.enigmatic_eye_dormant.name": "休眠之眼",
+  "item.enigmatic_eye_active.name": "莫测之眼"
 }

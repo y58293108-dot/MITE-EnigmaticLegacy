@@ -75,7 +75,8 @@ public final class BaublesBridge {
             for (int i = 0; i < max; i++) {
                 ItemStack st = inv.getStackInSlot(i);
                 if (st != null && (st.itemID == EnigmaticItems.forgerGem.itemID
-                                   || st.itemID == EnigmaticItems.forgerCrystal.itemID)) {
+                                   || st.itemID == EnigmaticItems.forgerCrystal.itemID
+                                   || (EnigmaticItems.enigmaticEyeActive != null && st.itemID == EnigmaticItems.enigmaticEyeActive.itemID))) {
                     return true;
                 }
             }
@@ -84,7 +85,8 @@ public final class BaublesBridge {
         for (int i = 0; i < 12; i++) {
             ItemStack st = data.fallbackBaubles[i];
             if (st != null && (st.itemID == EnigmaticItems.forgerGem.itemID
-                               || st.itemID == EnigmaticItems.forgerCrystal.itemID)) {
+                               || st.itemID == EnigmaticItems.forgerCrystal.itemID
+                               || (EnigmaticItems.enigmaticEyeActive != null && st.itemID == EnigmaticItems.enigmaticEyeActive.itemID))) {
                 return true;
             }
         }

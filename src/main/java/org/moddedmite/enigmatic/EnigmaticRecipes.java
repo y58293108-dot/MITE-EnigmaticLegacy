@@ -130,12 +130,9 @@ public final class EnigmaticRecipes {
                 'X', baseElytra, 'D', EnigmaticItems.evilEssence, 'P', EnigmaticItems.voidPearl);
 
         // 14 Spellstones
-        shaped(ev, new ItemStack(EnigmaticItems.golemHeart, 1), 180.0F, "OMO", "MHM", "OIO",
-                'O', Block.obsidian, 'M', Item.ingotAncientMetal, 'H', EnigmaticItems.earthHeart, 'I', Block.blockIron);
-        shaped(ev, new ItemStack(EnigmaticItems.blazingCore, 1), 180.0F, "BMB", "RHR", "BGB",
-                'B', Item.blazePowder, 'M', Item.magmaCream, 'R', Item.blazeRod, 'H', EnigmaticItems.earthHeart, 'G', Item.ingotGold);
-        shaped(ev, new ItemStack(EnigmaticItems.oceanStone, 1), 180.0F, "LFL", "DHD", "LEL",
-                'L', new ItemStack(Item.dyePowder, 1, 4), 'F', Item.fishRaw, 'D', Item.diamond, 'H', EnigmaticItems.earthHeart, 'E', Item.emerald);
+        // [v1.2.5] Moved to structure loot chest
+        // [v1.2.5] Moved to structure loot chest
+        // [v1.2.5] Moved to structure loot chest
         shaped(ev, new ItemStack(EnigmaticItems.angelBlessing, 1), 180.0F, "FGF", "QHQ", "FEF",
                 'F', Item.feather, 'G', Item.ingotGold, 'Q', Item.netherQuartz, 'H', EnigmaticItems.earthHeart, 'E', Item.ghastTear);
         shaped(ev, new ItemStack(EnigmaticItems.eyeOfNebula, 1), 220.0F, "APA", "EHE", "APA",
@@ -145,12 +142,9 @@ public final class EnigmaticRecipes {
         shaped(ev, new ItemStack(EnigmaticItems.theCube, 1), 380.0F, "ECE", "GBO", "AVA",
                 'E', EnigmaticItems.etheriumIngot, 'C', EnigmaticItems.cosmicHeart, 'G', EnigmaticItems.golemHeart,
                 'B', EnigmaticItems.blazingCore, 'O', EnigmaticItems.oceanStone, 'A', EnigmaticItems.angelBlessing, 'V', EnigmaticItems.voidPearl);
-        shaped(ev, new ItemStack(EnigmaticItems.lostEngine, 1), 200.0F, "MRM", "GHG", "MPM",
-                'M', Item.ingotMithril, 'R', Block.blockRedstone, 'G', Item.ingotGold, 'H', EnigmaticItems.earthHeart, 'P', Block.pistonBase);
-        shaped(ev, new ItemStack(EnigmaticItems.forgottenIce, 1), 180.0F, "ISI", "DHD", "ISI",
-                'I', Block.ice, 'S', Block.blockSnow, 'D', Item.diamond, 'H', EnigmaticItems.earthHeart);
-        shaped(ev, new ItemStack(EnigmaticItems.revivalLeaf, 1), 180.0F, "VEV", "AHA", "VGV",
-                'V', Block.vine, 'E', Item.emerald, 'A', Item.appleGold, 'H', EnigmaticItems.earthHeart, 'G', Item.speckledMelon);
+        // [v1.2.5] Moved to structure loot chest
+        // [v1.2.5] Moved to structure loot chest
+        // [v1.2.5] Moved to structure loot chest
         shaped(ev, new ItemStack(EnigmaticItems.etheriumCore, 1), 280.0F, "EAE", "CHC", "EME",
                 'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.astralDust, 'C', EnigmaticItems.cosmicHeart,
                 'H', EnigmaticItems.earthHeart, 'M', topMetal);

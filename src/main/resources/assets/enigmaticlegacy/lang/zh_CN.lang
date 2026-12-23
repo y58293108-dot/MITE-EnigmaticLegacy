@@ -147,3 +147,7 @@ key.enigmatic.spellstone=[神秘遗物] 释放术石主动技能
 tile.enigmatic.astral_block.name=袋装星尘
 tile.enigmatic.etherium_block.name=以太块
 tile.enigmatic.etherium_ore.name=以太矿石
+item.enigmaticlegacy.enigmatic_eye_dormant.name=休眠之眼
+item.enigmaticlegacy.enigmatic_eye_active.name=莫测之眼
+item.enigmatic_eye_dormant.name=休眠之眼
+item.enigmatic_eye_active.name=莫测之眼

@@ -147,5 +147,9 @@
   "item.enigmatic.enigmatic_amulet.3.name": "Enigmatic Amulet (Magenta (Fortitude))",
   "item.enigmatic.enigmatic_amulet.4.name": "Enigmatic Amulet (Green (Vitality))",
   "item.enigmatic.enigmatic_amulet.5.name": "Enigmatic Amulet (Black (Lifesteal))",
-  "item.enigmatic.enigmatic_amulet.6.name": "Enigmatic Amulet (Blue (Oceanic))"
+  "item.enigmatic.enigmatic_amulet.6.name": "Enigmatic Amulet (Blue (Oceanic))",
+  "item.enigmaticlegacy.enigmatic_eye_dormant.name": "Dormant Eye",
+  "item.enigmaticlegacy.enigmatic_eye_active.name": "Inscrutable Eye",
+  "item.enigmatic_eye_dormant.name": "Dormant Eye",
+  "item.enigmatic_eye_active.name": "Inscrutable Eye"
 }

@@ -21,6 +21,16 @@ public class EnigmaticPlayerData {
     public boolean forbiddenFruitEaten = false;
     public boolean unlockedExtraRingSlot = false; // Unlocked permanently by eating 天体果实 (astral_fruit)
     public boolean unlockedVoidTomeScrollSlot = false; // Unlocked permanently by using 虚无之书 (void_tome)
+    public boolean dormantEyeObtained = false;
+    public boolean eyeAwakened = false;
+    public boolean eyeQuoteNether = false;
+    public boolean eyeQuoteEnd = false;
+    public boolean eyeQuoteDragonSeen = false;
+    public boolean eyeQuoteWitherSeen = false;
+    public boolean eyeQuoteWitherKilled = false;
+    public boolean eyeQuoteRedeemed = false;
+    public int eyeQuoteIndex = 0;
+    public int eyeQuoteCooldown = 0;
     public int lostSoulCrystals = 0;
     public int lastDeathX = 0;
     public int lastDeathY = -1;
@@ -85,6 +95,15 @@ public class EnigmaticPlayerData {
         tag.setBoolean("ForbiddenFruit", forbiddenFruitEaten);
         tag.setBoolean("ExtraRingSlot", unlockedExtraRingSlot);
         tag.setBoolean("VoidTomeScrollSlot", unlockedVoidTomeScrollSlot);
+        tag.setBoolean("DormantEyeObtained", dormantEyeObtained);
+        tag.setBoolean("EyeAwakened", eyeAwakened);
+        tag.setBoolean("EyeQuoteNether", eyeQuoteNether);
+        tag.setBoolean("EyeQuoteEnd", eyeQuoteEnd);
+        tag.setBoolean("EyeQuoteDragonSeen", eyeQuoteDragonSeen);
+        tag.setBoolean("EyeQuoteWitherSeen", eyeQuoteWitherSeen);
+        tag.setBoolean("EyeQuoteWitherKilled", eyeQuoteWitherKilled);
+        tag.setBoolean("EyeQuoteRedeemed", eyeQuoteRedeemed);
+        tag.setInteger("EyeQuoteIndex", eyeQuoteIndex);
         tag.setInteger("LostSouls", lostSoulCrystals);
         tag.setInteger("DeathX", lastDeathX);
         tag.setInteger("DeathY", lastDeathY);
@@ -127,6 +146,15 @@ public class EnigmaticPlayerData {
         forbiddenFruitEaten = tag.getBoolean("ForbiddenFruit");
         unlockedExtraRingSlot = tag.getBoolean("ExtraRingSlot");
         unlockedVoidTomeScrollSlot = tag.getBoolean("VoidTomeScrollSlot");
+        dormantEyeObtained = tag.getBoolean("DormantEyeObtained");
+        eyeAwakened = tag.getBoolean("EyeAwakened");
+        eyeQuoteNether = tag.getBoolean("EyeQuoteNether");
+        eyeQuoteEnd = tag.getBoolean("EyeQuoteEnd");
+        eyeQuoteDragonSeen = tag.getBoolean("EyeQuoteDragonSeen");
+        eyeQuoteWitherSeen = tag.getBoolean("EyeQuoteWitherSeen");
+        eyeQuoteWitherKilled = tag.getBoolean("EyeQuoteWitherKilled");
+        eyeQuoteRedeemed = tag.getBoolean("EyeQuoteRedeemed");
+        eyeQuoteIndex = tag.getInteger("EyeQuoteIndex");
         lostSoulCrystals = tag.getInteger("LostSouls");
         lastDeathX = tag.getInteger("DeathX");
         lastDeathY = tag.hasKey("DeathY") ? tag.getInteger("DeathY") : -1;
@@ -168,6 +196,15 @@ public class EnigmaticPlayerData {
         this.forbiddenFruitEaten = oldData.forbiddenFruitEaten;
         this.unlockedExtraRingSlot = oldData.unlockedExtraRingSlot;
         this.unlockedVoidTomeScrollSlot = oldData.unlockedVoidTomeScrollSlot;
+        this.dormantEyeObtained = oldData.dormantEyeObtained;
+        this.eyeAwakened = oldData.eyeAwakened;
+        this.eyeQuoteNether = oldData.eyeQuoteNether;
+        this.eyeQuoteEnd = oldData.eyeQuoteEnd;
+        this.eyeQuoteDragonSeen = oldData.eyeQuoteDragonSeen;
+        this.eyeQuoteWitherSeen = oldData.eyeQuoteWitherSeen;
+        this.eyeQuoteWitherKilled = oldData.eyeQuoteWitherKilled;
+        this.eyeQuoteRedeemed = oldData.eyeQuoteRedeemed;
+        this.eyeQuoteIndex = oldData.eyeQuoteIndex;
         for (int i = 0; i < antiqueBagBooks.length; i++) {
             this.antiqueBagBooks[i] = oldData.antiqueBagBooks[i] != null ? oldData.antiqueBagBooks[i].copy() : null;
         }

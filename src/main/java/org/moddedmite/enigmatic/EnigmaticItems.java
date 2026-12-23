@@ -93,6 +93,7 @@ public final class EnigmaticItems {
     public static ItemEnigmaticRelic enchantmentTransposer, blessAmplifier;
     public static ItemEnigmaticRelic infinimeal, megaSponge, voidStone, extradimensionalEye, enchanterPearl;
     public static ItemEnigmaticRelic guardianHeart, totemOfMalice;
+    public static Item enigmaticEyeDormant, enigmaticEyeActive;
     public static ItemEnigmaticRelic animalGuidebook, odeToLiving, hunterGuidebook, sanguinaryHandbook;
     public static ItemEnigmaticRelic antiqueBag, tatteredTome, witheredTome, corruptedTome;
 
@@ -386,6 +387,8 @@ public final class EnigmaticItems {
                 "破烂书籍：右键解读可化为求知之书、空卷轴或随机附魔书", ""), CreativeTabs.tabMisc);
         witheredTome = reg(ev, "withered_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "withered_tome", ItemEnigmaticRelic.CAT_UTILITY, 16,
                 "凋零书籍：右键解读可获得高阶附魔书、至暗卷轴或灵魂粉", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMisc);
+        enigmaticEyeDormant = reg(ev, "enigmatic_eye_dormant", new ItemEnigmaticEye(IdUtil.getNextItemID(), "enigmatic_eye_dormant", false), CreativeTabs.tabMisc);
+        enigmaticEyeActive = reg(ev, "enigmatic_eye_active", new ItemEnigmaticEye(IdUtil.getNextItemID(), "enigmatic_eye_active", true), CreativeTabs.tabMisc);
         corruptedTome = reg(ev, "corrupted_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "corrupted_tome", ItemEnigmaticRelic.CAT_UTILITY, 16,
                 "腐烂书籍：右键解读可获得神化之书、满级珍稀附魔书或深渊遗物", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMisc);
     }

@@ -21,7 +21,21 @@
     "InventoryBaublesEnigmaticMixin",
     "MITEModEventsEnigmaticMixin",
     "ContainerPlayerExpandedEnigmaticMixin",
-    "ElytraNetworkEnigmaticMixin"
+    "ElytraNetworkEnigmaticMixin",
+    "TileEntityChestEnigmaticMixin",
+    "EntityMinecartChestEnigmaticMixin",
+    "WeightedRandomChestContentEnigmaticMixin",
+    "WorldGenDungeonsEnigmaticMixin",
+    "ComponentMineshaftCorridorEnigmaticMixin",
+    "ComponentNetherBridgeCorridorEnigmaticMixin",
+    "ComponentNetherBridgeCorridor2EnigmaticMixin",
+    "ComponentScatteredFeatureDesertPyramidEnigmaticMixin",
+    "ComponentScatteredFeatureJunglePyramidEnigmaticMixin",
+    "ComponentScatteredFeatureSwampHutEnigmaticMixin",
+    "ComponentStrongholdChestCorridorEnigmaticMixin",
+    "ComponentStrongholdLibraryEnigmaticMixin",
+    "ComponentStrongholdRoomCrossingEnigmaticMixin",
+    "ComponentVillageHouse2EnigmaticMixin"
   ],
   "client": [
     "RenderBipedEnigmaticMixin",

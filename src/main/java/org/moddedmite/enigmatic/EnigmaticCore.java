@@ -305,6 +305,7 @@ public final class EnigmaticCore {
     // ==================== PLAYER TICK ====================
     @SuppressWarnings("unchecked")
     public static void onPlayerTick(EntityPlayer player) {
+        EnigmaticEyeHelper.onPlayerTick(player);
         if (player == null || player.worldObj == null) return;
 
         // Ocean Stone fast swimming runs on BOTH client and server!
@@ -1340,7 +1341,11 @@ public final class EnigmaticCore {
 
     public static float getExtraReachBonus(EntityPlayer player) {
         if (player == null) return 0.0F;
-        return BaublesBridge.hasEquipped(player, EnigmaticItems.miningCharm) ? 1.0F : 0.0F;
+        float bonus = BaublesBridge.hasEquipped(player, EnigmaticItems.miningCharm) ? 1.0F : 0.0F;
+        if (EnigmaticItems.enigmaticEyeActive != null && BaublesBridge.hasEquipped(player, EnigmaticItems.enigmaticEyeActive)) {
+            bonus += 0.25F;
+        }
+        return bonus;
     }
 
     public static int getExtraFortuneBonus(EntityLivingBase entity) {
