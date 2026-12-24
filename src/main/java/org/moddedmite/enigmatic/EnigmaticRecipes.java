@@ -41,6 +41,7 @@ public final class EnigmaticRecipes {
 
     @SuppressWarnings("unchecked")
     public static void registerAll(RecipeRegistryEvent ev) {
+        initComponentDifficulties();
         FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumOre.blockID, new ItemStack(EnigmaticItems.etheriumScraps, 1));
         FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumScraps.itemID, new ItemStack(EnigmaticItems.etheriumIngot, 1));
 
@@ -58,7 +59,7 @@ public final class EnigmaticRecipes {
         shapeless(ev, new ItemStack(EnigmaticItems.etheriumIngot, 9), 40.0F, EnigmaticItems.etheriumBlock);
         shaped(ev, new ItemStack(EnigmaticItems.etheriumIngot, 1), 60.0F, "NNN", "NNN", "NNN", 'N', EnigmaticItems.etheriumNugget);
         shapeless(ev, new ItemStack(EnigmaticItems.etheriumNugget, 9), 20.0F, EnigmaticItems.etheriumIngot);
-        shaped(ev, new ItemStack(EnigmaticItems.etheriumIngot, 1), 140.0F, "SS ", "GG ", 'S', EnigmaticItems.etheriumScraps, 'G', Item.ingotMithril);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumIngot, 1), 140.0F, "SS", "GG", 'S', EnigmaticItems.etheriumScraps, 'G', Item.ingotMithril);
         shaped(ev, new ItemStack(EnigmaticItems.astralBlock, 1), 80.0F, "AA", "AA", 'A', EnigmaticItems.astralDust);
         shapeless(ev, new ItemStack(EnigmaticItems.astralDust, 4), 20.0F, EnigmaticItems.astralBlock);
 
@@ -216,9 +217,9 @@ public final class EnigmaticRecipes {
         shaped(ev, new ItemStack(EnigmaticItems.etheriumLeggings, 1), 300.0F, "EEE", "E E", "E E", 'E', EnigmaticItems.etheriumIngot);
         shaped(ev, new ItemStack(EnigmaticItems.etheriumBoots, 1), 240.0F, "E E", "E E", 'E', EnigmaticItems.etheriumIngot);
         shaped(ev, new ItemStack(EnigmaticItems.etheriumPickaxe, 1), 260.0F, "EEE", " R ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
-        shaped(ev, new ItemStack(EnigmaticItems.etheriumAxe, 1), 260.0F, "EE ", "ER ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
-        shaped(ev, new ItemStack(EnigmaticItems.etheriumShovel, 1), 220.0F, " E ", " R ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
-        shaped(ev, new ItemStack(EnigmaticItems.etheriumSword, 1), 260.0F, " E ", " E ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumAxe, 1), 260.0F, "EE", "ER", " R", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumShovel, 1), 220.0F, "E", "R", "R", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
+        shaped(ev, new ItemStack(EnigmaticItems.etheriumSword, 1), 260.0F, "E", "E", "R", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
         shaped(ev, new ItemStack(EnigmaticItems.etheriumScythe, 1), 260.0F, "EEE", "  R", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', EnigmaticItems.enderRod);
         shaped(ev, new ItemStack(EnigmaticItems.astralBreaker, 1), 400.0F, "ACA", "PSA", " R ",
                 'A', EnigmaticItems.astralBlock, 'C', EnigmaticItems.cosmicHeart, 'P', EnigmaticItems.etheriumPickaxe,
@@ -238,7 +239,7 @@ public final class EnigmaticRecipes {
         shaped(ev, new ItemStack(EnigmaticItems.falseJustice, 1), 320.0F, "VSV", "TBT", "VEV",
                 'V', EnigmaticItems.evilIngot, 'S', EnigmaticItems.sacredCrystal, 'T', EnigmaticItems.twistedHeart,
                 'B', Item.book, 'E', EnigmaticItems.etheriumIngot);
-        shaped(ev, new ItemStack(EnigmaticItems.forbiddenAxe, 1), 260.0F, "AA ", "AR ", " V ",
+        shaped(ev, new ItemStack(EnigmaticItems.forbiddenAxe, 1), 260.0F, "AA", "AR", " V",
                 'A', Item.ingotAdamantium, 'R', EnigmaticItems.enderRod, 'V', EnigmaticItems.evilEssence);
         shaped(ev, new ItemStack(EnigmaticItems.enderSlayer, 1), 220.0F, " O ", "OEO", " R ",
                 'O', Block.obsidian, 'E', Item.eyeOfEnder, 'R', EnigmaticItems.enderRod);
@@ -335,12 +336,89 @@ public final class EnigmaticRecipes {
         CraftingManager.getInstance().getRecipeList().add(new DynamicEnigmaticRecipe(3));
     }
 
+
+    private static void setCompDiff(Item item, float diff) {
+        if (item != null) {
+            item.setCraftingDifficultyAsComponent(diff);
+        }
+    }
+
+    private static void initComponentDifficulties() {
+        // Base materials & custom ingots/dusts
+        setCompDiff(EnigmaticItems.ironRing, 25.0F);
+        setCompDiff(EnigmaticItems.goldenRing, 40.0F);
+        setCompDiff(EnigmaticItems.thiccScroll, 20.0F);
+        setCompDiff(EnigmaticItems.darkestScroll, 45.0F);
+        setCompDiff(EnigmaticItems.enderRod, 50.0F);
+        setCompDiff(EnigmaticItems.astralDust, 40.0F);
+        setCompDiff(EnigmaticItems.soulDust, 35.0F);
+        setCompDiff(EnigmaticItems.etheriumScraps, 60.0F);
+        setCompDiff(EnigmaticItems.etheriumIngot, 100.0F);
+        setCompDiff(EnigmaticItems.etheriumNugget, 12.0F);
+        setCompDiff(EnigmaticItems.earthHeartFragment, 30.0F);
+        setCompDiff(EnigmaticItems.earthHeart, 100.0F);
+        setCompDiff(EnigmaticItems.twistedHeart, 120.0F);
+        setCompDiff(EnigmaticItems.pureHeart, 140.0F);
+        setCompDiff(EnigmaticItems.evilEssence, 70.0F);
+        setCompDiff(EnigmaticItems.evilIngot, 120.0F);
+        setCompDiff(EnigmaticItems.cosmicHeart, 180.0F);
+        setCompDiff(EnigmaticItems.abyssalHeart, 200.0F);
+        setCompDiff(EnigmaticItems.ichorDroplet, 60.0F);
+        setCompDiff(EnigmaticItems.sacredCrystal, 100.0F);
+
+        // Relics / spellstones / intermediates used in crafting
+        setCompDiff(EnigmaticItems.magnetRing, 60.0F);
+        setCompDiff(EnigmaticItems.unwitnessedAmulet, 70.0F);
+        setCompDiff(EnigmaticItems.enigmaticAmulet, 70.0F);
+        setCompDiff(EnigmaticItems.ascensionAmulet, 160.0F);
+        setCompDiff(EnigmaticItems.insignia, 100.0F);
+        setCompDiff(EnigmaticItems.enigmaticElytra, 180.0F);
+        setCompDiff(EnigmaticItems.golemHeart, 100.0F);
+        setCompDiff(EnigmaticItems.blazingCore, 100.0F);
+        setCompDiff(EnigmaticItems.oceanStone, 100.0F);
+        setCompDiff(EnigmaticItems.angelBlessing, 100.0F);
+        setCompDiff(EnigmaticItems.eyeOfNebula, 120.0F);
+        setCompDiff(EnigmaticItems.voidPearl, 140.0F);
+        setCompDiff(EnigmaticItems.theCube, 220.0F);
+        setCompDiff(EnigmaticItems.lostEngine, 100.0F);
+        setCompDiff(EnigmaticItems.forgottenIce, 100.0F);
+        setCompDiff(EnigmaticItems.revivalLeaf, 100.0F);
+        setCompDiff(EnigmaticItems.etheriumCore, 160.0F);
+        setCompDiff(EnigmaticItems.primevalCube, 240.0F);
+        setCompDiff(EnigmaticItems.xpScroll, 60.0F);
+        setCompDiff(EnigmaticItems.heavenScroll, 90.0F);
+        setCompDiff(EnigmaticItems.explorerScroll, 60.0F);
+        setCompDiff(EnigmaticItems.monsterCharm, 80.0F);
+        setCompDiff(EnigmaticItems.forgerGem, 90.0F);
+        setCompDiff(EnigmaticItems.mendingMixture, 60.0F);
+        setCompDiff(EnigmaticItems.recallPotion, 40.0F);
+        setCompDiff(EnigmaticItems.ichorBottle, 80.0F);
+        setCompDiff(EnigmaticItems.extradimensionalEye, 80.0F);
+        setCompDiff(EnigmaticItems.animalGuidebook, 30.0F);
+        setCompDiff(EnigmaticItems.hunterGuidebook, 35.0F);
+
+        // Tools / weapons used as crafting components (warned in latest_game.log)
+        setCompDiff(EnigmaticItems.etheriumPickaxe, 260.0F);
+        setCompDiff(EnigmaticItems.etheriumAxe, 260.0F);
+        setCompDiff(EnigmaticItems.etheriumShovel, 220.0F);
+        setCompDiff(EnigmaticItems.theAcknowledgment, 20.0F);
+        setCompDiff(EnigmaticItems.theTwist, 240.0F);
+
+        // Storage blocks' ItemBlocks if registered
+        if (EnigmaticItems.etheriumBlock != null && Item.itemsList[EnigmaticItems.etheriumBlock.blockID] != null) {
+            Item.itemsList[EnigmaticItems.etheriumBlock.blockID].setCraftingDifficultyAsComponent(900.0F);
+        }
+        if (EnigmaticItems.astralBlock != null && Item.itemsList[EnigmaticItems.astralBlock.blockID] != null) {
+            Item.itemsList[EnigmaticItems.astralBlock.blockID].setCraftingDifficultyAsComponent(160.0F);
+        }
+    }
+
     private static void shaped(RecipeRegistryEvent ev, ItemStack out, float diff, Object... args) {
-        ev.registerShapedRecipe(out, false, args).difficulty(diff);
+        ev.registerShapedRecipe(out, true, args).difficulty(diff);
     }
 
     private static void shapeless(RecipeRegistryEvent ev, ItemStack out, float diff, Object... args) {
-        ev.registerShapelessRecipe(out, false, args).difficulty(diff);
+        ev.registerShapelessRecipe(out, true, args).difficulty(diff);
     }
 
     public static class DynamicEnigmaticRecipe implements IRecipe {

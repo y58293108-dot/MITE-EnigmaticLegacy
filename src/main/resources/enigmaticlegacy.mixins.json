@@ -35,7 +35,8 @@
     "ComponentStrongholdChestCorridorEnigmaticMixin",
     "ComponentStrongholdLibraryEnigmaticMixin",
     "ComponentStrongholdRoomCrossingEnigmaticMixin",
-    "ComponentVillageHouse2EnigmaticMixin"
+    "ComponentVillageHouse2EnigmaticMixin",
+    "ServerPlayerEnigmaticMixin"
   ],
   "client": [
     "RenderBipedEnigmaticMixin",

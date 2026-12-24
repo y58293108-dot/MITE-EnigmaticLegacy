@@ -39,7 +39,7 @@ public final class EnigmaticItems {
             .setHarmedByLava(false)
             .setHarmedByAcid(false);
 
-    public static CreativeTabs TAB = CreativeTabs.tabCombat;
+    public static CreativeTabs TAB = EnigmaticCreativeTabBridge.createTab();
 
     // Blocks (7)
     public static Block etheriumOre, etheriumBlock, astralBlock;
@@ -106,13 +106,17 @@ public final class EnigmaticItems {
         return new ItemEnigmaticRelic(id, mat, tex, cat, 1, l1, l2);
     }
 
-    private static <T extends Item> T reg(ItemRegistryEvent ev, String name, T item, CreativeTabs tab) {
-        ev.register(EnigmaticModInit.MOD_ID, EnigmaticModInit.MOD_ID + ":" + name, "enigmatic." + name, item, tab);
+    private static <T extends Item> T reg(ItemRegistryEvent ev, String name, T item, CreativeTabs fallbackTab) {
+        CreativeTabs targetTab = (TAB != null && EnigmaticCreativeTabBridge.HAS_GLACIER_TABS) ? TAB : fallbackTab;
+        ev.register(EnigmaticModInit.MOD_ID, EnigmaticModInit.MOD_ID + ":" + name, "enigmatic." + name, item, targetTab);
         return item;
     }
 
     private static Block regBlock(ItemRegistryEvent ev, String name, Block blk) {
         blk.setUnlocalizedName("enigmatic." + name);
+        if (TAB != null) {
+            blk.setCreativeTab(TAB);
+        }
         ev.registerItemBlock(EnigmaticModInit.MOD_ID, EnigmaticModInit.MOD_ID + ":" + name, "enigmatic." + name, blk);
         return blk;
     }

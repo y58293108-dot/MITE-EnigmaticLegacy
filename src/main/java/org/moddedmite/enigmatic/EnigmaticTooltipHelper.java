@@ -115,6 +115,7 @@ public final class EnigmaticTooltipHelper {
     public static void appendBlockTooltip(String key, ItemStack stack, EntityPlayer player, List info, boolean advanced) {
         if ("etherium_ore".equals(key)) {
             info.add("§5沉睡于深渊地层的远古星界神金矿脉。");
+            info.add("§7获取：主世界深层及 MITE 地下世界自然生成");
         } else if ("etherium_block".equals(key)) {
             info.add("§5凝聚纯粹以太神力的金属方块。");
         } else if ("astral_block".equals(key)) {
@@ -190,6 +191,7 @@ public final class EnigmaticTooltipHelper {
         boolean shift = isShiftHeld(advanced, player);
         boolean vis = player != null && EnigmaticPlayerData.get(player).armorVisible;
         info.add("");
+        info.add("§7锻造要求：§e秘银及以上等级工作台");
         if (!shift) {
             info.add(HOLD_SHIFT);
         } else {
@@ -207,6 +209,7 @@ public final class EnigmaticTooltipHelper {
         boolean shift = isShiftHeld(advanced, player);
         boolean aoeOn = ItemEtheriumTools.isAoeEnabled(stack);
         info.add("");
+        info.add("§7锻造要求：§e秘银及以上等级工作台");
         if (!shift) {
             info.add(HOLD_SHIFT);
             if (!"etherium_sword".equals(key) && !aoeOn) {
@@ -555,6 +558,7 @@ public final class EnigmaticTooltipHelper {
 
         // ---- RING OF SEVEN CURSES (七咒之戒) ----
         if ("cursed_ring".equals(k)) {
+            info.add("§7获取：首次进入世界时初始发放");
             info.add("");
             if (shift) {
                 boolean hasPromise = player != null && BaublesBridge.hasEquipped(player, EnigmaticItems.earthPromise);
@@ -602,6 +606,7 @@ public final class EnigmaticTooltipHelper {
 
         // ---- RING OF REDEMPTION (救赎之戒) ----
         if ("bless_ring".equals(k)) {
+            info.add("§7获取：佩戴七咒之戒时使用神圣之石右键或抵死升华");
             info.add("");
             if (shift) {
                 info.add("§d对经历过痛苦折磨之人，");
@@ -783,6 +788,7 @@ public final class EnigmaticTooltipHelper {
                     "§5- §6+20%§d 近战伤害抗性",
                     "§5- 免疫挤压和击退",
                     "§5- 受到的 §6魔法伤害§5 增加");
+            info.add("§7获取：地牢战利品箱（5%）");
             return;
         }
         if ("blazing_core".equals(k)) {
@@ -791,6 +797,7 @@ public final class EnigmaticTooltipHelper {
                     "§5- 免疫熔岩伤害并自动熄灭灼烧",
                     "§5- 点燃近战攻击你的敌人",
                     "§5- 增加你受到的水生生物与水中攻击伤害");
+            info.add("§7获取：下界要塞战利品箱（15%）");
             return;
         }
         if ("ocean_stone".equals(k)) {
@@ -801,6 +808,7 @@ public final class EnigmaticTooltipHelper {
                     "§5- 在水下时抵消水中阻力",
                     "§5- 大幅提高游泳速度",
                     "§5- 增加受到的§6火焰伤害");
+            info.add("§7获取：沙漠神殿（15%）/ 沼泽小屋（25%）战利品箱");
             return;
         }
         if ("angel_blessing".equals(k)) {
@@ -848,6 +856,7 @@ public final class EnigmaticTooltipHelper {
                     "§5- 提升机动能力，免疫缓慢、挖掘疲劳与虚弱",
                     "§5- 增加受到的§d魔法伤害",
                     "§5- 受到的§d闪电伤害§5将变得十分致命");
+            info.add("§7获取：废弃矿井运输矿车箱（10%）");
             return;
         }
         if ("forgotten_ice".equals(k)) {
@@ -856,6 +865,7 @@ public final class EnigmaticTooltipHelper {
                     "§5- 对§d减速/冻结§5的目标造成 §6+25%§5 更多伤害",
                     "§5- 增加 §630%§d 弹射物抗性",
                     "§5- 增加受到的§d火焰伤害§5和§d摔落伤害");
+            info.add("§7获取：要塞战利品箱（15%）");
             return;
         }
         if ("revival_leaf".equals(k)) {
@@ -864,6 +874,7 @@ public final class EnigmaticTooltipHelper {
                     "§5- 免疫§d凋零§5、§d中毒§5和§d饥饿§5效果",
                     "§5- 周围的作物生长加快",
                     "§5- 增加受到的§d火焰伤害§5和§d弹射物伤害");
+            info.add("§7获取：丛林神庙战利品箱（20%）");
             return;
         }
         if ("etherium_core".equals(k)) {
@@ -1173,6 +1184,7 @@ public final class EnigmaticTooltipHelper {
                 info.add("§6右击§5吸收水晶，");
                 info.add("§5并恢复一颗破裂的§6灵魂水晶§5（找回生命上限）。");
             }
+            info.add("§7获取：佩戴七咒之戒死亡时原地掉落（上限 7 颗）");
             return;
         }
         if ("soul_compass".equals(k)) {
@@ -1410,6 +1422,13 @@ public final class EnigmaticTooltipHelper {
             } else {
                 info.add("§6右击§5解读此古籍，可获得附魔书、秘法卷轴或珍稀遗物。");
             }
+            if ("tattered_tome".equals(k)) {
+                info.add("§7获取：地牢/废弃矿井/要塞战利品箱");
+            } else if ("withered_tome".equals(k)) {
+                info.add("§7获取：佩戴七咒或救赎之戒击杀凋灵掉落");
+            } else if ("corrupted_tome".equals(k)) {
+                info.add("§7获取：下界要塞/要塞战利品箱，或下界敌对生物掉落");
+            }
             return;
         }
 
@@ -1419,6 +1438,8 @@ public final class EnigmaticTooltipHelper {
         } else if ("twisted_heart".equals(k)) {
             info.add("§5被受诅咒之存在污染了。");
             indicateCursedOnesOnly(info, player);
+        } else if ("earth_heart_fragment".equals(k)) {
+            info.add("§7获取：地牢/废弃矿井/要塞战利品箱（25%）");
         } else if ("evil_essence".equals(k)) {
             info.add("");
             if (!shift) info.add(HOLD_SHIFT);

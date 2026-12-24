@@ -25,6 +25,17 @@ public class EnigmaticPlayerData {
     public boolean eyeAwakened = false;
     public boolean eyeQuoteNether = false;
     public boolean eyeQuoteEnd = false;
+    public boolean eyeQuoteUnderworld = false;
+    public boolean eyeQuoteEndDoorstep = false;
+    public transient int pendingDeathQuoteTicks = 0;
+    public transient boolean rollbackChecked = false;
+    public transient int pendingRollbackQuoteTicks = 0;
+    public transient int lastDeathHandledTick = -999;
+    public transient boolean eyeHasLastPos = false;
+    public transient double eyeLastX = 0.0D, eyeLastY = 0.0D, eyeLastZ = 0.0D;
+    public transient int eyeLastTickDim = 0;
+    public transient int pendingTeleportQuoteTicks = 0;
+    public transient int teleportTauntCooldown = 0;
     public boolean eyeQuoteDragonSeen = false;
     public boolean eyeQuoteWitherSeen = false;
     public boolean eyeQuoteWitherKilled = false;
@@ -99,6 +110,8 @@ public class EnigmaticPlayerData {
         tag.setBoolean("EyeAwakened", eyeAwakened);
         tag.setBoolean("EyeQuoteNether", eyeQuoteNether);
         tag.setBoolean("EyeQuoteEnd", eyeQuoteEnd);
+        tag.setBoolean("EyeQuoteUnderworld", eyeQuoteUnderworld);
+        tag.setBoolean("EyeQuoteEndDoorstep", eyeQuoteEndDoorstep);
         tag.setBoolean("EyeQuoteDragonSeen", eyeQuoteDragonSeen);
         tag.setBoolean("EyeQuoteWitherSeen", eyeQuoteWitherSeen);
         tag.setBoolean("EyeQuoteWitherKilled", eyeQuoteWitherKilled);
@@ -150,6 +163,8 @@ public class EnigmaticPlayerData {
         eyeAwakened = tag.getBoolean("EyeAwakened");
         eyeQuoteNether = tag.getBoolean("EyeQuoteNether");
         eyeQuoteEnd = tag.getBoolean("EyeQuoteEnd");
+        eyeQuoteUnderworld = tag.getBoolean("EyeQuoteUnderworld");
+        eyeQuoteEndDoorstep = tag.getBoolean("EyeQuoteEndDoorstep");
         eyeQuoteDragonSeen = tag.getBoolean("EyeQuoteDragonSeen");
         eyeQuoteWitherSeen = tag.getBoolean("EyeQuoteWitherSeen");
         eyeQuoteWitherKilled = tag.getBoolean("EyeQuoteWitherKilled");
@@ -200,6 +215,11 @@ public class EnigmaticPlayerData {
         this.eyeAwakened = oldData.eyeAwakened;
         this.eyeQuoteNether = oldData.eyeQuoteNether;
         this.eyeQuoteEnd = oldData.eyeQuoteEnd;
+        this.eyeQuoteUnderworld = oldData.eyeQuoteUnderworld;
+        this.eyeQuoteEndDoorstep = oldData.eyeQuoteEndDoorstep;
+        if (!conqueredEnd && (oldData.eyeAwakened || oldData.savedBaublesInv != null)) {
+            this.pendingDeathQuoteTicks = 40;
+        }
         this.eyeQuoteDragonSeen = oldData.eyeQuoteDragonSeen;
         this.eyeQuoteWitherSeen = oldData.eyeQuoteWitherSeen;
         this.eyeQuoteWitherKilled = oldData.eyeQuoteWitherKilled;

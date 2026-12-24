@@ -86,7 +86,7 @@ public final class EnigmaticEyeHelper {
 
     public static void playQuote(EntityPlayer player, String quoteId) {
         if (player == null || player.worldObj == null || player.worldObj.isRemote || quoteId == null) return;
-        player.worldObj.playSoundAtEntity(player, "enigmaticlegacy:quote_" + quoteId, 1.0F, 1.0F);
+        player.worldObj.playSoundAtEntity(player, "enigmaticlegacy:quote_" + quoteId, 1.5F, 1.0F);
         String sub = SUBTITLES.get(quoteId);
         if (sub != null && !sub.isEmpty()) {
             player.sendChatToPlayer(ChatMessageComponent.createFromText("§5§o[莫测之眼] §d" + sub));
@@ -108,6 +108,37 @@ public final class EnigmaticEyeHelper {
     public static void playDeathQuote(EntityPlayer player) {
         if (player == null || player.worldObj == null || player.worldObj.isRemote) return;
         EnigmaticPlayerData data = EnigmaticPlayerData.get(player);
+        if (!data.eyeAwakened && EnigmaticItems.enigmaticEyeActive != null
+                && BaublesBridge.hasEquipped(player, EnigmaticItems.enigmaticEyeActive)) {
+            data.eyeAwakened = true;
+        }
+        if (data.teleportTauntCooldown > 0) data.teleportTauntCooldown--;
+        if (data.eyeHasLastPos && data.eyeLastTickDim == player.dimension && !player.isDead && player.ticksExisted > 60) {
+            double dx = player.posX - data.eyeLastX;
+            double dy = player.posY - data.eyeLastY;
+            double dz = player.posZ - data.eyeLastZ;
+            double distSq = dx * dx + dy * dy + dz * dz;
+            if (distSq > 40.0D * 40.0D && data.eyeAwakened && data.teleportTauntCooldown <= 0
+                    && data.pendingDeathQuoteTicks <= 0 && data.pendingRollbackQuoteTicks <= 0) {
+                data.pendingTeleportQuoteTicks = 12;
+                data.teleportTauntCooldown = 600;
+            }
+        }
+        data.eyeHasLastPos = true;
+        data.eyeLastX = player.posX;
+        data.eyeLastY = player.posY;
+        data.eyeLastZ = player.posZ;
+        data.eyeLastTickDim = player.dimension;
+
+        if (data.pendingTeleportQuoteTicks > 0) {
+            data.pendingTeleportQuoteTicks--;
+            if (data.pendingTeleportQuoteTicks == 0) {
+                data.eyeQuoteCooldown = 140;
+                playTeleportTaunt(player);
+                return;
+            }
+        }
+
         if (!data.eyeAwakened) return;
         String q = DEATH_QUOTES[RAND.nextInt(DEATH_QUOTES.length)];
         playQuote(player, q);
@@ -127,25 +158,116 @@ public final class EnigmaticEyeHelper {
     public static void onPlayerTick(EntityPlayer player) {
         if (player == null || player.worldObj == null || player.worldObj.isRemote) return;
         EnigmaticPlayerData data = EnigmaticPlayerData.get(player);
+
+        // If player is wearing Inscrutable Eye (even from Creative/EMI), ensure eyeAwakened is marked true
+        if (!data.eyeAwakened && EnigmaticItems.enigmaticEyeActive != null
+                && BaublesBridge.hasEquipped(player, EnigmaticItems.enigmaticEyeActive)) {
+            data.eyeAwakened = true;
+        }
+
+        // External timeline check (runs ONCE on world login, even before checking eyeAwakened!)
+        if (!data.rollbackChecked) {
+            data.rollbackChecked = true;
+            checkOrUpdateTimeline(player, data, true);
+        } else if (player.ticksExisted % 40 == 0 && data.eyeAwakened) {
+            checkOrUpdateTimeline(player, data, false);
+        }
+
+        // Delayed save-rollback quote (plays ~2s after logging into a rolled-back save)
+        if (data.pendingRollbackQuoteTicks > 0) {
+            data.pendingRollbackQuoteTicks--;
+            if (data.pendingRollbackQuoteTicks == 0) {
+                data.eyeQuoteCooldown = 140;
+                playRollbackQuote(player);
+                return;
+            }
+        }
+
         if (!data.eyeAwakened) return;
+
+        // Delayed respawn death quote so it plays clearly after respawning into world
+        if (data.pendingDeathQuoteTicks > 0) {
+            data.pendingDeathQuoteTicks--;
+            if (data.pendingDeathQuoteTicks == 0) {
+                data.eyeQuoteCooldown = 120;
+                playDeathQuote(player);
+                return;
+            }
+        }
+
         if (data.eyeQuoteCooldown > 0) {
             data.eyeQuoteCooldown--;
             return;
         }
+
         int dim = player.dimension;
         if (dim == -1 && !data.eyeQuoteNether) {
             data.eyeQuoteNether = true;
-            data.eyeQuoteCooldown = 100;
+            data.eyeQuoteCooldown = 140;
             playQuote(player, "sulfur_air");
+            return;
+        } else if (dim == -2 && !data.eyeQuoteUnderworld) {
+            // MITE exclusive: Underworld dimension (-2)
+            data.eyeQuoteUnderworld = true;
+            data.eyeQuoteCooldown = 140;
+            playQuote(player, "i_wandered");
+            return;
         } else if (dim == 1 && !data.eyeQuoteEnd) {
             data.eyeQuoteEnd = true;
-            data.eyeQuoteCooldown = 100;
+            data.eyeQuoteCooldown = 160;
             playQuote(player, "tortured_rocks");
+            return;
         } else if (!data.eyeQuoteRedeemed && EnigmaticItems.blessRing != null
                 && BaublesBridge.hasEquipped(player, EnigmaticItems.blessRing)) {
             data.eyeQuoteRedeemed = true;
-            data.eyeQuoteCooldown = 100;
+            data.eyeQuoteCooldown = 140;
             playQuote(player, "toll_paid");
+            return;
+        }
+
+        // Periodic proximity checks every 20 ticks (1s) for Wither, Ender Dragon, and End Portal
+        if (player.ticksExisted % 20 == 0) {
+            if (!data.eyeQuoteWitherSeen || (dim == 1 && !data.eyeQuoteDragonSeen)) {
+                java.util.List list = player.worldObj.loadedEntityList;
+                for (int i = 0; i < list.size(); i++) {
+                    Object o = list.get(i);
+                    if (!data.eyeQuoteWitherSeen && o instanceof net.minecraft.EntityWither) {
+                        net.minecraft.EntityWither ew = (net.minecraft.EntityWither) o;
+                        if (ew.getDistanceSqToEntity(player) <= 64.0 * 64.0) {
+                            data.eyeQuoteWitherSeen = true;
+                            data.eyeQuoteCooldown = 180;
+                            playQuote(player, "countless_dead");
+                            return;
+                        }
+                    } else if (dim == 1 && !data.eyeQuoteDragonSeen && o instanceof net.minecraft.EntityDragon) {
+                        net.minecraft.EntityDragon ed = (net.minecraft.EntityDragon) o;
+                        if (ed.getDistanceSqToEntity(player) <= 128.0 * 128.0) {
+                            data.eyeQuoteDragonSeen = true;
+                            data.eyeQuoteCooldown = 180;
+                            playQuote(player, "poor_creature");
+                            return;
+                        }
+                    }
+                }
+            }
+            if (dim == 0 && !data.eyeQuoteEndDoorstep) {
+                int px = (int) Math.floor(player.posX);
+                int py = (int) Math.floor(player.posY);
+                int pz = (int) Math.floor(player.posZ);
+                for (int dx = -8; dx <= 8; dx += 2) {
+                    for (int dy = -3; dy <= 3; dy++) {
+                        for (int dz = -8; dz <= 8; dz += 2) {
+                            int id = player.worldObj.getBlockId(px + dx, py + dy, pz + dz);
+                            if (id == net.minecraft.Block.endPortal.blockID || id == net.minecraft.Block.endPortalFrame.blockID) {
+                                data.eyeQuoteEndDoorstep = true;
+                                data.eyeQuoteCooldown = 140;
+                                playQuote(player, "end_doorstep");
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -187,5 +309,107 @@ public final class EnigmaticEyeHelper {
             player.sendChatToPlayer(ChatMessageComponent.createFromText("§6[神秘遗物] §e休眠之眼已苏醒为 §d莫测之眼§e！（佩戴可提供 +1 护符栏位与 +0.25 格触及距离）"));
         }
         return new ItemStack(EnigmaticItems.enigmaticEyeActive, 1);
+    }
+
+    private static final String[] ROLLBACK_QUOTES = {
+            "oblivion_rejects", "eternity_to_keep", "only_because", "setback", "another_eon"
+    };
+
+    private static java.io.File getTimelineFile() {
+        java.io.File cfg = null;
+        try {
+            net.minecraft.server.MinecraftServer srv = net.minecraft.server.MinecraftServer.getServer();
+            if (srv != null) {
+                cfg = srv.getFile("config");
+            }
+        } catch (Throwable ignored) {}
+        if (cfg == null) {
+            cfg = new java.io.File("config");
+        }
+        if (!cfg.exists()) cfg.mkdirs();
+        return new java.io.File(cfg, "enigmaticlegacy_eye_timeline.properties");
+    }
+
+    private static String getWorldKey(EntityPlayer player) {
+        String name = "default";
+        try {
+            if (player.worldObj.getWorldInfo() != null && player.worldObj.getWorldInfo().getWorldName() != null) {
+                name = player.worldObj.getWorldInfo().getWorldName();
+            }
+        } catch (Throwable ignored) {}
+        long seed = 0L;
+        try {
+            seed = player.worldObj.getSeed();
+        } catch (Throwable ignored) {}
+        return (name + "_" + seed).replaceAll("[^a-zA-Z0-9_\\-]", "_");
+    }
+
+    private static synchronized void checkOrUpdateTimeline(EntityPlayer player, EnigmaticPlayerData data, boolean isInitialCheck) {
+        try {
+            java.io.File f = getTimelineFile();
+            java.util.Properties props = new java.util.Properties();
+            if (f.exists()) {
+                java.io.FileInputStream fis = new java.io.FileInputStream(f);
+                try { props.load(fis); } finally { fis.close(); }
+            }
+            String key = getWorldKey(player);
+            long curTime = player.worldObj.getTotalWorldTime();
+            long prevMax = 0L;
+            String raw = props.getProperty(key + ".maxTime");
+            if (raw != null) {
+                try { prevMax = Long.parseLong(raw.trim()); } catch (Throwable ignored) {}
+            }
+            boolean prevAwakened = "true".equalsIgnoreCase(props.getProperty(key + ".awakened"));
+
+            if (isInitialCheck && prevMax > 0L && (prevMax - curTime) > 100L && (prevAwakened || data.eyeAwakened)) {
+                // Save rollback detected (> 30s rewound)!
+                data.eyeAwakened = true;
+                data.pendingRollbackQuoteTicks = 40;
+            }
+
+            long newMax = isInitialCheck ? curTime : Math.max(prevMax, curTime);
+            props.setProperty(key + ".maxTime", Long.toString(newMax));
+            if (data.eyeAwakened || prevAwakened) {
+                props.setProperty(key + ".awakened", "true");
+            }
+            java.io.FileOutputStream fos = new java.io.FileOutputStream(f);
+            try { props.store(fos, "Enigmatic Legacy Eye external timeline (survives save rollbacks)"); } finally { fos.close(); }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static final String[] ROLLBACK_SUBTITLES = {
+            "时序已然倾覆……唯独那道被你抹去的残影，仍刻印在我的注视之中。",
+            "你拨回了指针，妄图拭去既定的终局……可惜，裂痕从来不会真正愈合。",
+            "尘埃落定又复起。在另一条被你抛弃的支流里，你已沉寂多时。",
+            "溯流而上的旅人啊——这一次，你又打算改写多少无谓的注脚？",
+            "世界遗忘了上一瞬的哀鸣，而我未曾。",
+            "一次又一次地重塑过往……你所畏惧的，究竟是死亡，还是终将到来的真相？"
+    };
+
+    public static void playRollbackQuote(EntityPlayer player) {
+        if (player == null || player.worldObj == null || player.worldObj.isRemote) return;
+        String q = ROLLBACK_QUOTES[RAND.nextInt(ROLLBACK_QUOTES.length)];
+        String msg = ROLLBACK_SUBTITLES[RAND.nextInt(ROLLBACK_SUBTITLES.length)];
+        player.sendChatToPlayer(ChatMessageComponent.createFromText("§5§o[莫测之眼] §d" + msg));
+        playQuote(player, q);
+    }
+
+    private static final String[] TELEPORT_TAUNTS = {
+            "空间在你足下短暂折叠……然你逃离的，究竟是距离，还是命运？",
+            "一瞬跨越千里。可惜，再迅捷的跃迁，也挣不脱注视。",
+            "你撕开虚空，省去了漫漫长路……亦错失了旅途应有的代价。",
+            "凡躯竟也妄图僭越空间之律……倒是有趣。"
+    };
+    private static final String[] TELEPORT_QUOTES = {
+            "no_peril", "perhaps_you", "only_because", "setback"
+    };
+
+    public static void playTeleportTaunt(EntityPlayer player) {
+        if (player == null || player.worldObj == null || player.worldObj.isRemote) return;
+        String msg = TELEPORT_TAUNTS[RAND.nextInt(TELEPORT_TAUNTS.length)];
+        String q = TELEPORT_QUOTES[RAND.nextInt(TELEPORT_QUOTES.length)];
+        player.worldObj.playSoundAtEntity(player, "enigmaticlegacy:quote_" + q, 1.5F, 1.0F);
+        player.sendChatToPlayer(ChatMessageComponent.createFromText("§5§o[莫测之眼] §d" + msg));
     }
 }

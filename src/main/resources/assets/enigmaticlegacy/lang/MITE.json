@@ -151,5 +151,8 @@
   "item.enigmaticlegacy.enigmatic_eye_dormant.name": "休眠之眼",
   "item.enigmaticlegacy.enigmatic_eye_active.name": "莫测之眼",
   "item.enigmatic_eye_dormant.name": "休眠之眼",
-  "item.enigmatic_eye_active.name": "莫测之眼"
+  "item.enigmatic_eye_active.name": "莫测之眼",
+  "item.enigmatic.enigmatic_eye_dormant.name": "休眠之眼",
+  "item.enigmatic.enigmatic_eye_active.name": "莫测之眼",
+  "itemGroup.enigmaticCreativeTab": "§5神秘遗物"
 }

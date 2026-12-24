@@ -57,6 +57,27 @@ public final class EnigmaticLootHandler {
         if (drop != null && rand.nextFloat() < chance) {
             putInRandomSlot(rand, inv, new ItemStack(drop, 1));
         }
+
+        // [v1.2.7] Survival loot routes for previously unobtainable items
+        if ("dungeon".equals(src) || "mineshaft".equals(src) || "stronghold".equals(src)) {
+            if (EnigmaticItems.earthHeartFragment != null && rand.nextFloat() < 0.25F) {
+                putInRandomSlot(rand, inv, new ItemStack(EnigmaticItems.earthHeartFragment, 1 + rand.nextInt(2)));
+            }
+        }
+        if ("dungeon".equals(src) && EnigmaticItems.tatteredTome != null && rand.nextFloat() < 0.20F) {
+            putInRandomSlot(rand, inv, new ItemStack(EnigmaticItems.tatteredTome, 1));
+        } else if ("mineshaft".equals(src) && EnigmaticItems.tatteredTome != null && rand.nextFloat() < 0.15F) {
+            putInRandomSlot(rand, inv, new ItemStack(EnigmaticItems.tatteredTome, 1));
+        } else if ("stronghold".equals(src)) {
+            if (EnigmaticItems.tatteredTome != null && rand.nextFloat() < 0.25F) {
+                putInRandomSlot(rand, inv, new ItemStack(EnigmaticItems.tatteredTome, 1));
+            }
+            if (EnigmaticItems.corruptedTome != null && rand.nextFloat() < 0.12F) {
+                putInRandomSlot(rand, inv, new ItemStack(EnigmaticItems.corruptedTome, 1));
+            }
+        } else if ("nether_fortress".equals(src) && EnigmaticItems.corruptedTome != null && rand.nextFloat() < 0.18F) {
+            putInRandomSlot(rand, inv, new ItemStack(EnigmaticItems.corruptedTome, 1));
+        }
     }
 
     private static void putInRandomSlot(Random rand, IInventory inv, ItemStack stack) {

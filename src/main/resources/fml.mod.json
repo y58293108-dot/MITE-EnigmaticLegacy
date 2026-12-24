@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "enigmaticlegacy",
-  "version": "1.2.5",
+  "version": "1.2.7",
   "provides": [
     "enigmaticaddons"
   ],
   "name": "Enigmatic Legacy: MITE Edition",
   "license": "Enigmatic Legacy License, II Edition (Enigmatic Addons assets used with permission from Auviotre)",
-  "description": "神秘遗物(Aizistral) + 神秘遗物扩展(Auviotre已授权) 1.6.4 MITE 非商业开源重写移植版 v1.2.5。新增休眠之眼/莫测之眼（首箱获得、右键唤醒、+1护符栏位与+0.25触及距离、28句原版语音）；魔像之心与5枚术石改为结构战利品箱掉落（星云之眼/天使之祝/虚空珍珠保留合成）。",
+  "description": "神秘遗物(Aizistral) + 神秘遗物扩展(Auviotre已授权) 1.6.4 MITE 非商业开源重写移植版 v1.2.7。修复全部配方合成难度注册与5处空白列配方（以太套装及全部武器现可正常锻造）；补全大地之心碎片/破烂书籍/腐烂书籍获取途径与14项物品Tooltip来源；含创造专属标签页与28句原版语音。",
   "authors": [
     "Aizistral (Original Enigmatic Legacy)",
     "Auviotre (Original Enigmatic Addons, Authorized)",

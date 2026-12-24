@@ -1209,7 +1209,13 @@ public final class EnigmaticCore {
         boolean redeemed = killer != null && isRedeemed(killer);
 
         // Evil Essence drops EXCLUSIVELY from killing the Wither (EntityWither)!
+        if (victim instanceof net.minecraft.EntityDragon && killer != null) {
+            EnigmaticEyeHelper.onBossKilled(killer, true);
+        }
         if (victim instanceof EntityWither) {
+            if (killer != null) {
+                EnigmaticEyeHelper.onBossKilled(killer, false);
+            }
             int count = 3 + RAND.nextInt(2) + ((cursed || redeemed) ? 2 : 0);
             spawnLoot(victim, new ItemStack(EnigmaticItems.evilEssence, count), 0.35F);
             if (cursed || redeemed) {
@@ -1257,6 +1263,9 @@ public final class EnigmaticCore {
                 if (w.provider.dimensionId == -1 && RAND.nextFloat() < 0.05F * luckMult) {
                     spawnLoot(victim, new ItemStack(EnigmaticItems.ichorDroplet, 1), 0.2F);
                 }
+                if (w.provider.dimensionId == -1 && EnigmaticItems.corruptedTome != null && RAND.nextFloat() < 0.04F * luckMult) {
+                    spawnLoot(victim, new ItemStack(EnigmaticItems.corruptedTome, 1), 0.2F);
+                }
             }
         }
         if ((BaublesBridge.hasEquipped(killer, EnigmaticItems.avariceRing)
@@ -1269,6 +1278,8 @@ public final class EnigmaticCore {
     public static void onPlayerDeathPre(EntityPlayer player) {
         if (player == null || player.worldObj.isRemote) return;
         EnigmaticPlayerData data = EnigmaticPlayerData.get(player);
+        if (data.lastDeathHandledTick == player.ticksExisted) return;
+        data.lastDeathHandledTick = player.ticksExisted;
         data.lastDeathX = (int) Math.floor(player.posX);
         data.lastDeathY = (int) Math.floor(player.posY);
         data.lastDeathZ = (int) Math.floor(player.posZ);
@@ -1311,6 +1322,25 @@ public final class EnigmaticCore {
                     }
                 }
             }
+        } else {
+            // Soulbound: always preserve Inscrutable Eye (莫测之眼) across death so it never vanishes!
+            IInventory bInv = BaublesBridge.getBaublesInventory(player);
+            if (bInv != null && EnigmaticItems.enigmaticEyeActive != null) {
+                for (int i = 0; i < bInv.getSizeInventory(); i++) {
+                    ItemStack st = bInv.getStackInSlot(i);
+                    if (st != null && st.itemID == EnigmaticItems.enigmaticEyeActive.itemID) {
+                        if (data.savedBaublesInv == null) {
+                            data.savedBaublesInv = new ItemStack[bInv.getSizeInventory()];
+                        }
+                        data.savedBaublesInv[i] = st.copy();
+                        bInv.setInventorySlotContents(i, null);
+                        data.eyeAwakened = true;
+                    }
+                }
+            }
+        }
+        if (EnigmaticItems.enigmaticEyeActive != null && BaublesBridge.hasEquipped(player, EnigmaticItems.enigmaticEyeActive)) {
+            data.eyeAwakened = true;
         }
     }
 

@@ -1,0 +1,344 @@
+{
+  "deflect": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:deflect",
+        "stream": false
+      }
+    ]
+  },
+  "hhoff": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:hhoff",
+        "stream": false
+      }
+    ]
+  },
+  "hhon": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:hhon",
+        "stream": false
+      }
+    ]
+  },
+  "learn": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:learn",
+        "stream": false
+      }
+    ]
+  },
+  "pan_clang": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:pan_clang",
+        "stream": false
+      }
+    ]
+  },
+  "quote_another_demigod": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_another_demigod",
+        "stream": false
+      }
+    ]
+  },
+  "quote_another_eon": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_another_eon",
+        "stream": false
+      }
+    ]
+  },
+  "quote_appaling_presence": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_appaling_presence",
+        "stream": false
+      }
+    ]
+  },
+  "quote_breathes_relieved": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_breathes_relieved",
+        "stream": false
+      }
+    ]
+  },
+  "quote_countless_dead": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_countless_dead",
+        "stream": false
+      }
+    ]
+  },
+  "quote_death_may": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_death_may",
+        "stream": false
+      }
+    ]
+  },
+  "quote_demise_is": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_demise_is",
+        "stream": false
+      }
+    ]
+  },
+  "quote_end_doorstep": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_end_doorstep",
+        "stream": false
+      }
+    ]
+  },
+  "quote_eternity_to_keep": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_eternity_to_keep",
+        "stream": false
+      }
+    ]
+  },
+  "quote_horrible_existence": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_horrible_existence",
+        "stream": false
+      }
+    ]
+  },
+  "quote_i_wandered": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_i_wandered",
+        "stream": false
+      }
+    ]
+  },
+  "quote_immortal": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_immortal",
+        "stream": false
+      }
+    ]
+  },
+  "quote_its_destruction": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_its_destruction",
+        "stream": false
+      }
+    ]
+  },
+  "quote_no_peril": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_no_peril",
+        "stream": false
+      }
+    ]
+  },
+  "quote_oblivion_rejects": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_oblivion_rejects",
+        "stream": false
+      }
+    ]
+  },
+  "quote_only_because": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_only_because",
+        "stream": false
+      }
+    ]
+  },
+  "quote_perhaps_you": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_perhaps_you",
+        "stream": false
+      }
+    ]
+  },
+  "quote_poor_creature": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_poor_creature",
+        "stream": false
+      }
+    ]
+  },
+  "quote_setback": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_setback",
+        "stream": false
+      }
+    ]
+  },
+  "quote_sulfur_air": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_sulfur_air",
+        "stream": false
+      }
+    ]
+  },
+  "quote_terrifying_form": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_terrifying_form",
+        "stream": false
+      }
+    ]
+  },
+  "quote_toll_paid": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_toll_paid",
+        "stream": false
+      }
+    ]
+  },
+  "quote_tortured_rocks": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_tortured_rocks",
+        "stream": false
+      }
+    ]
+  },
+  "quote_violence_calls": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_violence_calls",
+        "stream": false
+      }
+    ]
+  },
+  "quote_we_fall": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_we_fall",
+        "stream": false
+      }
+    ]
+  },
+  "quote_whether_it_is": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_whether_it_is",
+        "stream": false
+      }
+    ]
+  },
+  "quote_with_dragons": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_with_dragons",
+        "stream": false
+      }
+    ]
+  },
+  "quote_you_will_endure": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:quote_you_will_endure",
+        "stream": false
+      }
+    ]
+  },
+  "shield_hit": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:shield_hit",
+        "stream": false
+      }
+    ]
+  },
+  "shield_trigger": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:shield_trigger",
+        "stream": false
+      }
+    ]
+  },
+  "sword_hit_reject": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:sword_hit_reject",
+        "stream": false
+      }
+    ]
+  },
+  "uneat": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:uneat",
+        "stream": false
+      }
+    ]
+  },
+  "write": {
+    "category": "master",
+    "sounds": [
+      {
+        "name": "enigmaticlegacy:write",
+        "stream": false
+      }
+    ]
+  }
+}

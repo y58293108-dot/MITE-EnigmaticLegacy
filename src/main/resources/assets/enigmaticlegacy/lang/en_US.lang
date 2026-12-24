@@ -151,3 +151,6 @@ item.enigmaticlegacy.enigmatic_eye_dormant.name=Dormant Eye
 item.enigmaticlegacy.enigmatic_eye_active.name=Inscrutable Eye
 item.enigmatic_eye_dormant.name=Dormant Eye
 item.enigmatic_eye_active.name=Inscrutable Eye
+item.enigmatic.enigmatic_eye_dormant.name=Dormant Eye
+item.enigmatic.enigmatic_eye_active.name=Inscrutable Eye
+itemGroup.enigmaticCreativeTab=§5Enigmatic Legacy
