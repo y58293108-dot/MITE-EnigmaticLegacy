@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unpack v1.2.5 zip and clean up
+      - name: Unpack v1.2.7 zip and clean up
         run: |
           rm -rf src
           unzip -o MITE-EnigmaticLegacy-1.2.5-OpenSource-Repo.zip
