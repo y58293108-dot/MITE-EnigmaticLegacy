@@ -21,6 +21,6 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Unpack MITE-EnigmaticLegacy v1.2.9 open-source tree"
+            git commit -m "Unpack MITE-EnigmaticLegacy v1.2.14 open-source tree"
             git push
           fi
