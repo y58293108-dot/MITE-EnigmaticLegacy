@@ -2,6 +2,7 @@ package org.moddedmite.enigmatic;
 
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumRarity;
+import net.minecraft.Item;
 import net.minecraft.ItemBoots;
 import net.minecraft.ItemCuirass;
 import net.minecraft.ItemHelmet;
@@ -40,6 +41,7 @@ public final class ItemEtheriumArmor {
             this.setTextureName("enigmaticlegacy:etherium_helmet");
         }
         @Override public int getEtheriumSlot() { return 0; }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
@@ -59,6 +61,7 @@ public final class ItemEtheriumArmor {
             this.setTextureName("enigmaticlegacy:etherium_chestplate");
         }
         @Override public int getEtheriumSlot() { return 1; }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
@@ -78,6 +81,7 @@ public final class ItemEtheriumArmor {
             this.setTextureName("enigmaticlegacy:etherium_leggings");
         }
         @Override public int getEtheriumSlot() { return 2; }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
@@ -97,6 +101,7 @@ public final class ItemEtheriumArmor {
             this.setTextureName("enigmaticlegacy:etherium_boots");
         }
         @Override public int getEtheriumSlot() { return 3; }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {

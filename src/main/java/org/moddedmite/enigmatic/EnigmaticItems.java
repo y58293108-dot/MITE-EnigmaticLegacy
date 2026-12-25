@@ -26,7 +26,7 @@ public final class EnigmaticItems {
     public static final Material ETHERIUM = new EnigmaticMaterial("etherium", MapColor.diamondColor, 18.0F, 8.0F)
             .setDurability(52.0F)
             .setEnchantability(28)
-            .setMinHarvestLevel(6)
+            .setMinHarvestLevel(4)
             .setMetal(true)
             .setHarmedByLava(false)
             .setHarmedByAcid(false);
@@ -34,12 +34,20 @@ public final class EnigmaticItems {
     public static final Material NEFARIOUS = new EnigmaticMaterial("nefarious", MapColor.obsidianColor, 16.0F, 7.5F)
             .setDurability(44.0F)
             .setEnchantability(32)
-            .setMinHarvestLevel(6)
+            .setMinHarvestLevel(4)
             .setMetal(true)
             .setHarmedByLava(false)
             .setHarmedByAcid(false);
 
     public static CreativeTabs TAB = EnigmaticCreativeTabBridge.createTab();
+    public static final java.util.List<Item> REGISTERED_ITEMS = new java.util.ArrayList<Item>();
+    public static final java.util.List<Block> REGISTERED_BLOCKS = new java.util.ArrayList<Block>();
+
+    public static void initTab() {
+        if (TAB == null) {
+            TAB = EnigmaticCreativeTabBridge.createTab();
+        }
+    }
 
     // Blocks (7)
     public static Block etheriumOre, etheriumBlock, astralBlock;
@@ -109,15 +117,23 @@ public final class EnigmaticItems {
     private static <T extends Item> T reg(ItemRegistryEvent ev, String name, T item, CreativeTabs fallbackTab) {
         CreativeTabs targetTab = (TAB != null && EnigmaticCreativeTabBridge.HAS_GLACIER_TABS) ? TAB : fallbackTab;
         ev.register(EnigmaticModInit.MOD_ID, EnigmaticModInit.MOD_ID + ":" + name, "enigmatic." + name, item, targetTab);
+        if (!REGISTERED_ITEMS.contains(item)) {
+            REGISTERED_ITEMS.add(item);
+        }
         return item;
     }
 
     private static Block regBlock(ItemRegistryEvent ev, String name, Block blk) {
+        CreativeTabs targetTab = (TAB != null && EnigmaticCreativeTabBridge.HAS_GLACIER_TABS) ? TAB : CreativeTabs.tabBlock;
         blk.setUnlocalizedName("enigmatic." + name);
-        if (TAB != null) {
-            blk.setCreativeTab(TAB);
-        }
+        blk.setCreativeTab(targetTab);
         ev.registerItemBlock(EnigmaticModInit.MOD_ID, EnigmaticModInit.MOD_ID + ":" + name, "enigmatic." + name, blk);
+        if (blk.blockID >= 0 && blk.blockID < Item.itemsList.length && Item.itemsList[blk.blockID] != null) {
+            Item.itemsList[blk.blockID].setCreativeTab(targetTab);
+        }
+        if (!REGISTERED_BLOCKS.contains(blk)) {
+            REGISTERED_BLOCKS.add(blk);
+        }
         return blk;
     }
 

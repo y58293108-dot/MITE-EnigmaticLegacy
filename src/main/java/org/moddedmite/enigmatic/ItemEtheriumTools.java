@@ -3,6 +3,7 @@ package org.moddedmite.enigmatic;
 import net.minecraft.Block;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumRarity;
+import net.minecraft.Item;
 import net.minecraft.ItemScythe;
 import net.minecraft.ItemStack;
 import net.minecraft.Material;
@@ -50,6 +51,8 @@ public final class ItemEtheriumTools {
             super(id, mat);
             this.setTextureName("enigmaticlegacy:etherium_pickaxe");
         }
+        @Override public int getMaterialHarvestLevel() { return 5; }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
             if (toggleAoe(p, p.getHeldItemStack())) return true;
@@ -67,6 +70,7 @@ public final class ItemEtheriumTools {
             super(id, mat);
             this.setTextureName("enigmaticlegacy:etherium_axe");
         }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
             if (toggleAoe(p, p.getHeldItemStack())) return true;
@@ -84,6 +88,7 @@ public final class ItemEtheriumTools {
             super(id, mat);
             this.setTextureName("enigmaticlegacy:etherium_shovel");
         }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
             if (toggleAoe(p, p.getHeldItemStack())) return true;
@@ -101,6 +106,7 @@ public final class ItemEtheriumTools {
             super(id, mat);
             this.setTextureName("enigmaticlegacy:etherium_scythe");
         }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
             if (toggleAoe(p, p.getHeldItemStack())) return true;
@@ -118,6 +124,7 @@ public final class ItemEtheriumTools {
             super(id, mat);
             this.setTextureName("enigmaticlegacy:etherium_sword");
         }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
             if (EnigmaticCore.performEtheriumBackstepSlash(p)) return true;
@@ -140,6 +147,8 @@ public final class ItemEtheriumTools {
                     Material.ice, Material.tree_leaves, Material.plants, Material.pumpkin
             });
         }
+        @Override public int getMaterialHarvestLevel() { return 5; }
+        @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean hasEffect(ItemStack s) { return true; }
         @Override public boolean isEffectiveAgainstBlock(Block block, int meta) {

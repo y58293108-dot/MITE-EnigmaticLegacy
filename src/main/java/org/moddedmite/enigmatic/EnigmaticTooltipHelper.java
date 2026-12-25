@@ -21,6 +21,10 @@ public final class EnigmaticTooltipHelper {
         if (advanced) return true;
         if (player != null && player.worldObj != null && player.worldObj.isRemote) {
             try {
+                String tn = Thread.currentThread().getName();
+                if (tn != null && (tn.contains("Thread-") || tn.contains("EMI") || tn.contains("Worker"))) {
+                    return false;
+                }
                 return org.lwjgl.input.Keyboard.isKeyDown(42)
                         || org.lwjgl.input.Keyboard.isKeyDown(54);
             } catch (Throwable ignored) {

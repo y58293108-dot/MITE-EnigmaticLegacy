@@ -3,6 +3,7 @@ package org.moddedmite.enigmatic;
 import net.minecraft.EntityLivingBase;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumRarity;
+import net.minecraft.Item;
 import net.minecraft.ItemStack;
 import net.minecraft.Material;
 import net.minecraft.NBTTagCompound;
@@ -37,6 +38,13 @@ public class ItemEnigmaticWeapon extends SwordItem {
     @Override
     public float getBaseDamageVsEntity() {
         return super.getBaseDamageVsEntity() + this.bonusDamage;
+    }
+
+    @Override
+    public Item getRepairItem() {
+        return this.getMaterialForDurability() == EnigmaticItems.ETHERIUM
+                ? EnigmaticItems.etheriumNugget
+                : EnigmaticItems.evilEssence;
     }
 
     @Override

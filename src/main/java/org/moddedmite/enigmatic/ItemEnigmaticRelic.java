@@ -45,6 +45,7 @@ public class ItemEnigmaticRelic extends ModItem {
 
     public ItemEnigmaticRelic(int id, String tex, int numSubtypes, int category, int stackSize, String line1, String line2) {
         super(id, tex, numSubtypes);
+        this.addMaterial(Material.gold);
         this.relicKey = tex;
         this.category = category;
         this.descLine1 = line1;

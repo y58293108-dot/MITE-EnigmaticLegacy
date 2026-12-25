@@ -1193,7 +1193,7 @@ public final class EnigmaticCore {
         tag.setInteger("PanKills", tag.getInteger("PanKills") + 1);
     }
 
-    private static void spawnLoot(EntityLivingBase victim, ItemStack stack, float yOff) {
+    public static void spawnLoot(EntityLivingBase victim, ItemStack stack, float yOff) {
         if (victim == null || stack == null || victim.worldObj == null) return;
         EntityItem ei = new EntityItem(victim.worldObj, victim.posX, victim.posY + yOff, victim.posZ, stack);
         victim.worldObj.spawnEntityInWorld(ei);
@@ -1209,6 +1209,9 @@ public final class EnigmaticCore {
         boolean redeemed = killer != null && isRedeemed(killer);
 
         // Evil Essence drops EXCLUSIVELY from killing the Wither (EntityWither)!
+        if (org.moddedmite.enigmatic.compat.EnigmaticITFCompat.onLichKilled(victim, killer, cursed, redeemed)) {
+            return;
+        }
         if (victim instanceof net.minecraft.EntityDragon && killer != null) {
             EnigmaticEyeHelper.onBossKilled(killer, true);
         }

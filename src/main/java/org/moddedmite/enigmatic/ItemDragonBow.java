@@ -51,6 +51,11 @@ public class ItemDragonBow extends ItemBow {
     }
 
     @Override
+    public Item getRepairItem() {
+        return EnigmaticItems.etheriumNugget;
+    }
+
+    @Override
     public EnumRarity getRarity(ItemStack stack) {
         return EnumRarity.epic;
     }

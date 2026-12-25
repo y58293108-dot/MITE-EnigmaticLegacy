@@ -45,13 +45,7 @@ public final class EnigmaticRecipes {
         FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumOre.blockID, new ItemStack(EnigmaticItems.etheriumScraps, 1));
         FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumScraps.itemID, new ItemStack(EnigmaticItems.etheriumIngot, 1));
 
-        Item vibIngot = findOptionalModItem("vibranium");
-        if (vibIngot != null && !(vibIngot.getUnlocalizedName().toLowerCase().contains("ingot"))) {
-            Item exact = findOptionalModItem("ingotvibranium");
-            if (exact == null) exact = findOptionalModItem("vibranium_ingot");
-            if (exact != null) vibIngot = exact;
-        }
-        Item topMetal = (vibIngot != null) ? vibIngot : Item.ingotAdamantium;
+        Item topMetal = Item.ingotAdamantium;
         Item baseElytra = resolveBaseElytraItem();
 
         // Storage & Deco Blocks
@@ -330,10 +324,95 @@ public final class EnigmaticRecipes {
         shaped(ev, new ItemStack(EnigmaticItems.antiqueBag, 1), 120.0F, "SLS", "LBL", "LGL",
                 'S', Item.silk, 'L', Item.leather, 'B', Item.book, 'G', Item.goldNugget);
 
-        // Dynamic recipes: 1 = Mending Mixture, 2 = Enchantment Transposer, 3 = Bless Amplifier
-        CraftingManager.getInstance().getRecipeList().add(new DynamicEnigmaticRecipe(1));
-        CraftingManager.getInstance().getRecipeList().add(new DynamicEnigmaticRecipe(2));
-        CraftingManager.getInstance().getRecipeList().add(new DynamicEnigmaticRecipe(3));
+        // Soft-compat recipes with MITE-ITF-Reborn (黄昏重生): Uru Ingot & ITF Ender Rod (末影棒)
+        registerITFCompatRecipes(ev);
+    }
+
+    private static void registerITFCompatRecipes(RecipeRegistryEvent ev) {
+        Item uruIngot = org.moddedmite.enigmatic.compat.EnigmaticITFCompat.getUruIngot();
+        if (uruIngot != null) {
+            uruIngot.setCraftingDifficultyAsComponent(200.0F);
+            shaped(ev, new ItemStack(EnigmaticItems.ascensionAmulet, 1), 300.0F, "EAE", "CMC", "EIE",
+                    'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.astralDust, 'C', EnigmaticItems.cosmicHeart,
+                    'M', new ItemStack(EnigmaticItems.enigmaticAmulet, 1, 32767), 'I', uruIngot);
+            shaped(ev, new ItemStack(EnigmaticItems.etheriumCore, 1), 320.0F, "EAE", "BCB", "EME",
+                    'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.astralDust, 'B', EnigmaticItems.etheriumBlock,
+                    'C', EnigmaticItems.golemHeart, 'M', uruIngot);
+            shaped(ev, new ItemStack(EnigmaticItems.primevalCube, 1), 400.0F, "ECE", "ATA", "EME",
+                    'E', EnigmaticItems.etheriumBlock, 'C', EnigmaticItems.cosmicHeart, 'A', EnigmaticItems.abyssalHeart,
+                    'T', EnigmaticItems.theCube, 'M', uruIngot);
+            shaped(ev, new ItemStack(EnigmaticItems.forgerCrystal, 1), 300.0F, "EAE", "CFC", "EME",
+                    'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.astralDust, 'C', EnigmaticItems.cosmicHeart,
+                    'F', EnigmaticItems.forgerGem, 'M', uruIngot);
+            shaped(ev, new ItemStack(EnigmaticItems.theInfinitum, 1), 380.0F, "EAE", "CTC", "VIV",
+                    'E', EnigmaticItems.etheriumIngot, 'A', EnigmaticItems.abyssalHeart, 'C', EnigmaticItems.cosmicHeart,
+                    'T', EnigmaticItems.theTwist, 'V', EnigmaticItems.evilIngot, 'I', uruIngot);
+            shaped(ev, new ItemStack(EnigmaticItems.forbiddenAxe, 1), 260.0F, "AA", "AR", " V",
+                    'A', uruIngot, 'R', EnigmaticItems.enderRod, 'V', EnigmaticItems.evilEssence);
+        }
+
+        Item itfRod = org.moddedmite.enigmatic.compat.EnigmaticITFCompat.getITFEnderRod();
+        if (itfRod != null) {
+            itfRod.setCraftingDifficultyAsComponent(50.0F);
+            // 1:1 bidirectional conversion between ITF 末影棒 and Enigmatic 末影杆
+            shapeless(ev, new ItemStack(EnigmaticItems.enderRod, 1), 10.0F, itfRod);
+            shapeless(ev, new ItemStack(itfRod, 1), 10.0F, EnigmaticItems.enderRod);
+
+            // Direct weapon/tool crafting with ITF 末影棒 so players never get stuck
+            shaped(ev, new ItemStack(EnigmaticItems.etheriumPickaxe, 1), 260.0F, "EEE", " R ", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.etheriumAxe, 1), 260.0F, "EE", "ER", " R", 'E', EnigmaticItems.etheriumIngot, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.etheriumShovel, 1), 220.0F, "E", "R", "R", 'E', EnigmaticItems.etheriumIngot, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.etheriumSword, 1), 260.0F, "E", "E", "R", 'E', EnigmaticItems.etheriumIngot, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.etheriumScythe, 1), 260.0F, "EEE", "  R", " R ", 'E', EnigmaticItems.etheriumIngot, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.forbiddenAxe, 1), 260.0F, "AA", "AR", " V", 'A', Item.ingotAdamantium, 'R', itfRod, 'V', EnigmaticItems.evilEssence);
+            if (uruIngot != null) {
+                shaped(ev, new ItemStack(EnigmaticItems.forbiddenAxe, 1), 260.0F, "AA", "AR", " V", 'A', uruIngot, 'R', itfRod, 'V', EnigmaticItems.evilEssence);
+            }
+            shaped(ev, new ItemStack(EnigmaticItems.enderSlayer, 1), 220.0F, " O ", "OEO", " R ", 'O', Block.obsidian, 'E', Item.eyeOfEnder, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.eldritchPan, 1), 280.0F, "VVV", "VHV", " R ", 'V', EnigmaticItems.evilIngot, 'H', EnigmaticItems.abyssalHeart, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.theJudgement, 1), 320.0F, " E ", "SES", " R ", 'E', EnigmaticItems.etheriumIngot, 'S', EnigmaticItems.sacredCrystal, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.disasterSword, 1), 320.0F, " V ", "VTV", " R ", 'V', EnigmaticItems.evilIngot, 'T', EnigmaticItems.twistedHeart, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.dragonBow, 1), 340.0F, " ES", "CRS", " ES", 'E', EnigmaticItems.etheriumIngot, 'S', Item.silk, 'C', EnigmaticItems.cosmicHeart, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.astralSpear, 1), 300.0F, " AE", " RA", "R  ", 'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumIngot, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.ichorSpear, 1), 260.0F, " IG", " RI", "R  ", 'I', EnigmaticItems.ichorDroplet, 'G', Item.ingotMithril, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.evilDagger, 1), 220.0F, " Q ", "QXQ", " R ", 'Q', EnigmaticItems.evilEssence, 'X', EnigmaticItems.evilIngot, 'R', itfRod);
+            shaped(ev, new ItemStack(EnigmaticItems.extradimensionalScepter, 1), 280.0F, " AE", " QK", "R  ",
+                    'A', EnigmaticItems.astralDust, 'E', EnigmaticItems.etheriumIngot, 'Q', Block.blockNetherQuartz,
+                    'K', EnigmaticItems.extradimensionalEye, 'R', itfRod);
+        }
+    }
+
+    /**
+     * Invoked at the end of CraftingManager.<init>() after RecipeHelper and RecipeSorter finish:
+     * 1) Clears workbench hardness requirement on ingot/nugget conversions (matching vanilla ItemIngot)
+     * 2) Normalizes ETHERIUM / NEFARIOUS workbench check material to vanilla Material.mithril so MITE,
+     *    ITF-Reborn, RustedIronCore, and EMI recognize Mithril/Tungsten/Adamantium workbenches natively!
+     * 3) Appends the 3 DynamicEnigmaticRecipe handlers safely without NPE on CraftingManager.getInstance().
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void postInitRecipes(java.util.List recipeList) {
+        if (recipeList == null) return;
+        for (Object obj : recipeList) {
+            if (!(obj instanceof IRecipe)) continue;
+            IRecipe r = (IRecipe) obj;
+            ItemStack out = r.getRecipeOutput();
+            if (out != null && out.getItem() != null) {
+                Item outItem = out.getItem();
+                if (outItem == EnigmaticItems.etheriumIngot
+                        || outItem == EnigmaticItems.etheriumNugget
+                        || outItem == EnigmaticItems.evilIngot) {
+                    r.setMaterialToCheckToolBenchHardnessAgainst(null);
+                    continue;
+                }
+            }
+            Material benchMat = r.getMaterialToCheckToolBenchHardnessAgainst();
+            if (benchMat == EnigmaticItems.ETHERIUM || benchMat == EnigmaticItems.NEFARIOUS) {
+                r.setMaterialToCheckToolBenchHardnessAgainst(Material.mithril);
+            }
+        }
+        recipeList.add(new DynamicEnigmaticRecipe(1));
+        recipeList.add(new DynamicEnigmaticRecipe(2));
+        recipeList.add(new DynamicEnigmaticRecipe(3));
     }
 
 
@@ -343,7 +422,17 @@ public final class EnigmaticRecipes {
         }
     }
 
+    private static void ensureVanillaCompDiff(Item item, float fallback) {
+        if (item != null && item.getCraftingDifficultyAsComponent(null) < 0.0F) {
+            item.setCraftingDifficultyAsComponent(fallback);
+        }
+    }
+
     private static void initComponentDifficulties() {
+        ensureVanillaCompDiff(Item.ghastTear, 100.0F);
+        ensureVanillaCompDiff(Item.book, 30.0F);
+        ensureVanillaCompDiff(Item.glassBottle, 20.0F);
+        ensureVanillaCompDiff(Item.compass, 80.0F);
         // Base materials & custom ingots/dusts
         setCompDiff(EnigmaticItems.ironRing, 25.0F);
         setCompDiff(EnigmaticItems.goldenRing, 40.0F);

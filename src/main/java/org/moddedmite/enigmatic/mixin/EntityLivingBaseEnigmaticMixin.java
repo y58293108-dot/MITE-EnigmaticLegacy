@@ -7,9 +7,11 @@ import net.minecraft.EntityDamageResult;
 import net.minecraft.EntityLivingBase;
 import net.minecraft.EntityPlayer;
 import net.minecraft.EnumEntityFX;
+import net.minecraft.NBTTagCompound;
 import net.minecraft.World;
 import org.moddedmite.enigmatic.EnigmaticCore;
 import org.moddedmite.enigmatic.EnigmaticPlayerData;
+import org.moddedmite.enigmatic.compat.EnigmaticITFCompat;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -40,6 +42,21 @@ public abstract class EntityLivingBaseEnigmaticMixin extends Entity {
         return amount;
     }
 
+    @Inject(method = "onLivingUpdate()V", at = @At("TAIL"))
+    private void enigmatic$onLivingUpdateTail(CallbackInfo ci) {
+        EnigmaticITFCompat.onLivingTick((EntityLivingBase) (Object) this);
+    }
+
+    @Inject(method = "writeEntityToNBT(Lnet/minecraft/NBTTagCompound;)V", at = @At("TAIL"))
+    private void enigmatic$writeLichNBT(NBTTagCompound tag, CallbackInfo ci) {
+        EnigmaticITFCompat.onWriteNBT((EntityLivingBase) (Object) this, tag);
+    }
+
+    @Inject(method = "readEntityFromNBT(Lnet/minecraft/NBTTagCompound;)V", at = @At("TAIL"))
+    private void enigmatic$readLichNBT(NBTTagCompound tag, CallbackInfo ci) {
+        EnigmaticITFCompat.onReadNBT((EntityLivingBase) (Object) this, tag);
+    }
+
     @Inject(method = "attackEntityFrom(Lnet/minecraft/Damage;)Lnet/minecraft/EntityDamageResult;", at = @At("HEAD"), cancellable = true)
     private void enigmatic$onLivingAttacked(Damage damage, CallbackInfoReturnable<EntityDamageResult> cir) {
         if (damage == null || damage.getSource() == null) return;
@@ -47,7 +64,11 @@ public abstract class EntityLivingBaseEnigmaticMixin extends Entity {
         if (resp instanceof EntityPlayer && (Object) this != resp) {
             if (EnigmaticCore.onEntityAttackedByPlayer((EntityLivingBase) (Object) this, damage, (EntityPlayer) resp)) {
                 cir.setReturnValue(new EntityDamageResult(this));
+                return;
             }
+        }
+        if (EnigmaticITFCompat.isLich(resp) && (Object) this != resp) {
+            EnigmaticITFCompat.onLichDealDamage(resp, (EntityLivingBase) (Object) this, 1.0F);
         }
     }
 
