@@ -1,10 +1,14 @@
 package org.moddedmite.enigmatic;
 
-import net.minecraft.ChatMessageComponent;
+import net.minecraft.AnimalChest;
+import net.minecraft.EntityMinecartChest;
 import net.minecraft.EntityPlayer;
 import net.minecraft.IInventory;
+import net.minecraft.InventoryEnderChest;
+import net.minecraft.InventoryLargeChest;
 import net.minecraft.Item;
 import net.minecraft.ItemStack;
+import net.minecraft.TileEntityChest;
 
 import java.util.Random;
 
@@ -58,7 +62,7 @@ public final class EnigmaticLootHandler {
             putInRandomSlot(rand, inv, new ItemStack(drop, 1));
         }
 
-        // [v1.2.7] Survival loot routes for previously unobtainable items
+        // Survival loot routes for structure relics
         if ("dungeon".equals(src) || "mineshaft".equals(src) || "stronghold".equals(src)) {
             if (EnigmaticItems.earthHeartFragment != null && rand.nextFloat() < 0.25F) {
                 putInRandomSlot(rand, inv, new ItemStack(EnigmaticItems.earthHeartFragment, 1 + rand.nextInt(2)));
@@ -93,21 +97,63 @@ public final class EnigmaticLootHandler {
         inv.setInventorySlotContents(rand.nextInt(size), stack);
     }
 
+    public static boolean isEligibleChestInventory(IInventory inv) {
+        if (inv == null) return false;
+        if (AntiqueBagHelper.isAntiqueBagChest(inv)) return false;
+        if (inv instanceof InventoryEnderChest || inv instanceof AnimalChest) return false;
+        return (inv instanceof TileEntityChest)
+                || (inv instanceof InventoryLargeChest)
+                || (inv instanceof EntityMinecartChest)
+                || (inv instanceof ILootChestTag && ((ILootChestTag) inv).enigmatic$isLootChest());
+    }
+
+    /**
+     * Authentic Enigmatic Legacy first-chest Dormant Eye mechanic:
+     * The very first chest opened by a player (single chest, double chest, strongbox, bonus chest,
+     * structure loot chest, or mineshaft chestcart) spawns 1x Dormant Eye directly inside the chest
+     * (preferring the center slot, falling back to player inventory if every slot in the chest is full).
+     */
     public static void onLootChestOpened(EntityPlayer player, IInventory inv) {
         if (player == null || inv == null || player.worldObj == null || player.worldObj.isRemote) return;
-        if (AntiqueBagHelper.isAntiqueBagChest(inv)) return;
-        if (!(inv instanceof ILootChestTag) || !((ILootChestTag) inv).enigmatic$isLootChest()) return;
+        if (!isEligibleChestInventory(inv)) return;
+
         EnigmaticPlayerData data = EnigmaticPlayerData.get(player);
-        if (data.dormantEyeObtained) return;
+        if (data.dormantEyeObtained || data.eyeAwakened) return;
+        if (EnigmaticItems.enigmaticEyeDormant == null) return;
+
         data.dormantEyeObtained = true;
-        if (EnigmaticItems.enigmaticEyeDormant != null) {
-            ItemStack eye = new ItemStack(EnigmaticItems.enigmaticEyeDormant, 1);
-            if (!player.inventory.addItemStackToInventory(eye)) {
-                player.dropPlayerItem(eye);
+        ItemStack eye = new ItemStack(EnigmaticItems.enigmaticEyeDormant, 1);
+
+        boolean placedInChest = false;
+        int size = inv.getSizeInventory();
+        if (size > 0) {
+            int center = size / 2;
+            if (center >= 0 && center < size && inv.getStackInSlot(center) == null) {
+                inv.setInventorySlotContents(center, eye);
+                inv.onInventoryChanged();
+                placedInChest = true;
+            } else {
+                for (int i = 0; i < size; i++) {
+                    if (inv.getStackInSlot(i) == null) {
+                        inv.setInventorySlotContents(i, eye);
+                        inv.onInventoryChanged();
+                        placedInChest = true;
+                        break;
+                    }
+                }
             }
-            player.worldObj.playSoundAtEntity(player, "enigmaticlegacy:learn", 0.9F, 0.9F);
-            player.sendChatToPlayer(ChatMessageComponent.createFromText(
-                    "§5[神秘遗物] §d你在战利品箱中发现了一枚 §e休眠之眼§d！手持右键即可将其唤醒。"));
         }
+
+        if (!placedInChest) {
+            player.inventory.addItemStackToInventoryOrDropIt(eye);
+        }
+
+        player.worldObj.playSoundAtEntity(player, "enigmaticlegacy:learn", 0.9F, 0.9F);
+        if (placedInChest) {
+            EnigmaticNet.sendToast(player, "§5【神秘遗物】§d箱中浮现出了一枚 §e休眠之眼§d！取出后手持右键即可将其唤醒为【莫测之眼】。");
+        } else {
+            EnigmaticNet.sendToast(player, "§5【神秘遗物】§d你在箱中发现了一枚 §e休眠之眼§d（已放入背包）！手持右键即可将其唤醒。");
+        }
+        EnigmaticNet.syncToClient(player);
     }
 }

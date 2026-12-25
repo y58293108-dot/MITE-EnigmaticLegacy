@@ -162,7 +162,7 @@
   "emi.enigmatic.transmute.amplifier": "工作台任意合成：令最高级附魔突破等级+1",
   "emi.enigmatic.info.etherium_ore": "以太矿石：自然生成于主世界深层 (Y≤24) 及 MITE 地下世界地层，需秘银或更高阶镐挖掘；熔炼产出以太碎片。",
   "emi.enigmatic.info.cursed_ring": "七咒之戒：创建并首次进入世界时直接赐予背包（开启七重诅咒与全部禁忌遗物路线）。",
-  "emi.enigmatic.info.enigmatic_eye": "沉睡之眼：在世界中首次开启任意自然生成的战利品箱时必定获得，手持右键即可唤醒为莫测之眼。",
+  "emi.enigmatic.info.enigmatic_eye": "休眠之眼：在世界中首次开启任意箱子时必定在箱中出现，取出后手持右键即可唤醒为莫测之眼。",
   "emi.enigmatic.info.earth_heart_fragment": "大地之心碎片：搜刮主世界地牢、废弃矿井、丛林神庙、沙漠神殿战利品箱获得；击杀黄昏重生【巫妖】亦会掉落。4枚碎片可合成大地之心。",
   "emi.enigmatic.info.evil_essence": "邪恶精华：击杀【凋灵】必定掉落（佩戴七咒/救赎之戒额外加成）；加载黄昏重生时击杀地下世界古堡新Boss【巫妖】亦会掉落。",
   "emi.enigmatic.info.abyssal_heart": "深渊之心：佩戴七咒之戒（或救赎之戒）击杀【末影龙】掉落；加载黄昏重生时佩戴七咒/救赎之戒击杀强化【巫妖】亦有45%概率掉落；或由扭曲之心+以太锭+邪恶锭+末影之眼合成。",

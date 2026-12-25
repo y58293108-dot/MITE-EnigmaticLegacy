@@ -161,7 +161,7 @@ emi.enigmatic.transmute.transposer=Shapeless Craft: Extracts 1 enchantment onto 
 emi.enigmatic.transmute.amplifier=Shapeless Craft: Boosts highest enchantment level by +1
 emi.enigmatic.info.etherium_ore=Etherium Ore: Generates deep underground in Overworld (Y<=24) and MITE Underworld. Smelt into Etherium Scraps.
 emi.enigmatic.info.cursed_ring=Ring of the Seven Curses: Granted directly into inventory upon entering a world for the first time.
-emi.enigmatic.info.enigmatic_eye=Dormant Eye: Guaranteed from the first naturally generated loot chest opened; right-click to awaken.
+emi.enigmatic.info.enigmatic_eye=Dormant Eye: Guaranteed inside the very first chest you open in the world; right-click in hand to awaken into the Inscrutable Eye.
 emi.enigmatic.info.earth_heart_fragment=Earth Heart Fragment: Found in Dungeons, Mineshafts, Jungle/Desert Temples, or dropped by ITF-Reborn Lich.
 emi.enigmatic.info.evil_essence=Evil Essence: Dropped by the Wither (and ITF-Reborn Lich when loaded).
 emi.enigmatic.info.abyssal_heart=Abyssal Heart: Dropped by the Ender Dragon (or 45% from ITF Lich) while bearing Seven Curses/Redemption, or crafted.
