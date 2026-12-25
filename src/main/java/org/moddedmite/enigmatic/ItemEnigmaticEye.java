@@ -24,6 +24,9 @@ public class ItemEnigmaticEye extends Item implements IBauble {
         this.setMaxStackSize(1);
     }
 
+    @Override public boolean containsMetal() { return false; }
+    @Override public Material getHardestMetalMaterial() { return null; }
+
     @Override
     public BaubleType getBaubleType(ItemStack stack) {
         return this.active ? BaubleType.AMULET : null;

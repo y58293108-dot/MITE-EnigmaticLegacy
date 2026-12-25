@@ -38,8 +38,11 @@ public final class ItemEtheriumArmor {
     public static class Helmet extends ItemHelmet implements IEtheriumArmor {
         public Helmet(int id, Material mat) {
             super(id, mat, false);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_helmet");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getEtheriumSlot() { return 0; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }
@@ -58,8 +61,11 @@ public final class ItemEtheriumArmor {
     public static class Chestplate extends ItemCuirass implements IEtheriumArmor {
         public Chestplate(int id, Material mat) {
             super(id, mat, false);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_chestplate");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getEtheriumSlot() { return 1; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }
@@ -78,8 +84,11 @@ public final class ItemEtheriumArmor {
     public static class Leggings extends ItemLeggings implements IEtheriumArmor {
         public Leggings(int id, Material mat) {
             super(id, mat, false);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_leggings");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getEtheriumSlot() { return 2; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }
@@ -98,8 +107,11 @@ public final class ItemEtheriumArmor {
     public static class Boots extends ItemBoots implements IEtheriumArmor {
         public Boots(int id, Material mat) {
             super(id, mat, false);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_boots");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getEtheriumSlot() { return 3; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public int getMaterialProtection() { return 11; }

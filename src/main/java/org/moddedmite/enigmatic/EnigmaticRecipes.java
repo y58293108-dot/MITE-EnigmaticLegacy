@@ -389,30 +389,109 @@ public final class EnigmaticRecipes {
      *    ITF-Reborn, RustedIronCore, and EMI recognize Mithril/Tungsten/Adamantium workbenches natively!
      * 3) Appends the 3 DynamicEnigmaticRecipe handlers safely without NPE on CraftingManager.getInstance().
      */
+    public static final java.util.List<IRecipe> SNAPSHOT_RECIPES = new java.util.ArrayList<IRecipe>();
+    private static int lastVerifiedRecipeCount = -1;
+
+    public static boolean isEnigmaticItemId(int id) {
+        for (Block b : EnigmaticItems.REGISTERED_BLOCKS) {
+            if (b != null && b.blockID == id) return true;
+        }
+        for (Item i : EnigmaticItems.REGISTERED_ITEMS) {
+            if (i != null && i.itemID == id) return true;
+        }
+        return false;
+    }
+
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void postInitRecipes(java.util.List recipeList) {
         if (recipeList == null) return;
+        SNAPSHOT_RECIPES.clear();
+
+        Item itfRod = org.moddedmite.enigmatic.compat.EnigmaticITFCompat.getITFEnderRod();
+        int itfRodId = itfRod != null ? itfRod.itemID : -1;
+
         for (Object obj : recipeList) {
             if (!(obj instanceof IRecipe)) continue;
             IRecipe r = (IRecipe) obj;
             ItemStack out = r.getRecipeOutput();
             if (out != null && out.getItem() != null) {
-                Item outItem = out.getItem();
-                if (outItem == EnigmaticItems.etheriumIngot
-                        || outItem == EnigmaticItems.etheriumNugget
-                        || outItem == EnigmaticItems.evilIngot) {
+                boolean ours = isEnigmaticItemId(out.itemID);
+                if (!ours && itfRodId > 0 && out.itemID == itfRodId && obj instanceof net.minecraft.ShapelessRecipes) {
+                    ours = true;
+                }
+                if (ours) {
+                    // Exempt Enigmatic arcane recipes from MITE/TConstruct workbench metal hardness & skillset locks
                     r.setMaterialToCheckToolBenchHardnessAgainst(null);
-                    continue;
+                    r.setSkillsets(null);
+                    SNAPSHOT_RECIPES.add(r);
                 }
             }
-            Material benchMat = r.getMaterialToCheckToolBenchHardnessAgainst();
-            if (benchMat == EnigmaticItems.ETHERIUM || benchMat == EnigmaticItems.NEFARIOUS) {
-                r.setMaterialToCheckToolBenchHardnessAgainst(Material.mithril);
+        }
+
+        DynamicEnigmaticRecipe d1 = new DynamicEnigmaticRecipe(1);
+        DynamicEnigmaticRecipe d2 = new DynamicEnigmaticRecipe(2);
+        DynamicEnigmaticRecipe d3 = new DynamicEnigmaticRecipe(3);
+        recipeList.add(d1);
+        recipeList.add(d2);
+        recipeList.add(d3);
+        SNAPSHOT_RECIPES.add(d1);
+        SNAPSHOT_RECIPES.add(d2);
+        SNAPSHOT_RECIPES.add(d3);
+        lastVerifiedRecipeCount = recipeList.size();
+        System.out.println("[EnigmaticLegacy] Snapshotted " + SNAPSHOT_RECIPES.size() + " Enigmatic crafting recipes.");
+    }
+
+    /**
+     * Fast self-healing guard: if TConstruct-MITE (or any post-init recipe modifier) removed any Enigmatic
+     * recipe during CraftingRecipeRegisterEvent, immediately restores it to CraftingManager and Item.recipes!
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static void ensureRecipesRestored(java.util.List recipeList) {
+        if (recipeList == null || SNAPSHOT_RECIPES.isEmpty()) return;
+        if (recipeList.size() == lastVerifiedRecipeCount) return;
+
+        java.util.IdentityHashMap<IRecipe, Boolean> present = new java.util.IdentityHashMap<IRecipe, Boolean>(recipeList.size());
+        for (Object o : recipeList) {
+            if (o instanceof IRecipe) {
+                present.put((IRecipe) o, Boolean.TRUE);
             }
         }
-        recipeList.add(new DynamicEnigmaticRecipe(1));
-        recipeList.add(new DynamicEnigmaticRecipe(2));
-        recipeList.add(new DynamicEnigmaticRecipe(3));
+
+        int restored = 0;
+        for (IRecipe r : SNAPSHOT_RECIPES) {
+            if (r == null) continue;
+            r.setMaterialToCheckToolBenchHardnessAgainst(null);
+            if (!present.containsKey(r)) {
+                recipeList.add(r);
+                present.put(r, Boolean.TRUE);
+                restored++;
+
+                if (!(r instanceof DynamicEnigmaticRecipe)) {
+                    ItemStack out = r.getRecipeOutput();
+                    if (out != null && out.getItem() != null) {
+                        Item outItem = out.getItem();
+                        outItem.setAsCraftingProduct();
+                        if (outItem.recipes != null) {
+                            boolean linked = false;
+                            for (int k = 0; k < outItem.num_recipes && k < outItem.recipes.length; k++) {
+                                if (outItem.recipes[k] == r) {
+                                    linked = true;
+                                    break;
+                                }
+                            }
+                            if (!linked && outItem.num_recipes < outItem.recipes.length) {
+                                outItem.recipes[outItem.num_recipes++] = r;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        lastVerifiedRecipeCount = recipeList.size();
+        if (restored > 0) {
+            System.out.println("[EnigmaticLegacy] Restored " + restored + " Enigmatic recipes removed by external mod.");
+        }
     }
 
 

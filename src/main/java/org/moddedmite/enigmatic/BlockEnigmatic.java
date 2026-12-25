@@ -10,6 +10,7 @@ public class BlockEnigmatic extends Block {
     public BlockEnigmatic(int id, Material mat, String key, float hardness, float resistance, float light) {
         super(id, mat, new BlockConstants());
         this.blockKey = key;
+        this.setMaxStackSize(4);
         this.setHardness(hardness);
         this.setResistance(resistance);
         if (light > 0.0F) {

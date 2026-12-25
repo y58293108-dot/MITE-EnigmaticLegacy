@@ -27,7 +27,7 @@ public final class EnigmaticItems {
             .setDurability(52.0F)
             .setEnchantability(28)
             .setMinHarvestLevel(4)
-            .setMetal(true)
+            .setMetal(false)
             .setHarmedByLava(false)
             .setHarmedByAcid(false);
 
@@ -35,7 +35,7 @@ public final class EnigmaticItems {
             .setDurability(44.0F)
             .setEnchantability(32)
             .setMinHarvestLevel(4)
-            .setMetal(true)
+            .setMetal(false)
             .setHarmedByLava(false)
             .setHarmedByAcid(false);
 
@@ -139,42 +139,42 @@ public final class EnigmaticItems {
 
     public static void registerAll(ItemRegistryEvent ev) {
         // Blocks
-        etheriumOre = regBlock(ev, "etherium_ore", new BlockEnigmatic(IdUtil.getNextBlockID(), Material.mithril, "etherium_ore", 4.5F, 50.0F, 0.4F));
-        etheriumBlock = regBlock(ev, "etherium_block", new BlockEnigmatic(IdUtil.getNextBlockID(), ETHERIUM, "etherium_block", 6.0F, 2000.0F, 0.5F));
+        etheriumOre = regBlock(ev, "etherium_ore", new BlockEnigmatic(IdUtil.getNextBlockID(), Material.stone, "etherium_ore", 4.5F, 50.0F, 0.4F).setMinHarvestLevel(4));
+        etheriumBlock = regBlock(ev, "etherium_block", new BlockEnigmatic(IdUtil.getNextBlockID(), Material.stone, "etherium_block", 6.0F, 2000.0F, 0.5F).setMinHarvestLevel(4));
         astralBlock = regBlock(ev, "astral_block", new BlockEnigmatic(IdUtil.getNextBlockID(), Material.quartz, "astral_block", 2.5F, 25.0F, 0.85F));
 
         // Materials
-        ironRing = reg(ev, "iron_ring", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.iron, "iron_ring", 0, 16, "基础金属戒托，用于锻造各类魔力指环", ""), CreativeTabs.tabMaterials);
-        goldenRing = reg(ev, "golden_ring", makeBauble(IdUtil.getNextItemID(), Material.gold, "golden_ring", ItemEnigmaticRelic.CAT_RING, "", ""), CreativeTabs.tabCombat);
+        ironRing = reg(ev, "iron_ring", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.quartz, "iron_ring", 0, 8, "基础金属戒托，用于锻造各类魔力指环", ""), CreativeTabs.tabMaterials);
+        goldenRing = reg(ev, "golden_ring", makeBauble(IdUtil.getNextItemID(), Material.diamond, "golden_ring", ItemEnigmaticRelic.CAT_RING, "", ""), CreativeTabs.tabCombat);
         thiccScroll = reg(ev, "thicc_scroll", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "thicc_scroll", 0, 16, "柔韧秘法羊皮卷，所有魔法卷轴的基底", ""), CreativeTabs.tabMaterials);
         darkestScroll = reg(ev, "darkest_scroll", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "darkest_scroll", 0, 16, "浸染暗影墨汁的禁忌卷轴基底", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMaterials);
-        enderRod = reg(ev, "ender_rod", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.obsidian, "ender_rod", 0, 16, "凝缩末影能量的武器与权杖握柄", ""), CreativeTabs.tabMaterials);
-        astralDust = reg(ev, "astral_dust", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glowstone, "astral_dust", 0, 64, "闪烁星界微光的秘尘", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
-        etheriumScraps = reg(ev, "etherium_scraps", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "etherium_scraps", 0, 64, "远古以太矿晶残片，可熔炼或锻合为以太锭", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMaterials);
-        etheriumIngot = reg(ev, "etherium_ingot", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "etherium_ingot", 0, 64, "超越凡铁与艾德曼的星界神金", "").setRarityLevel(EnumRarity.epic, false), CreativeTabs.tabMaterials);
-        etheriumNugget = reg(ev, "etherium_nugget", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "etherium_nugget", 0, 64, "精炼以太金粒", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMaterials);
-        earthHeartFragment = reg(ev, "earth_heart_fragment", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.emerald, "earth_heart_fragment", 0, 64, "深层岩脉与地底遗迹孕育的大地灵片", ""), CreativeTabs.tabMaterials);
-        earthHeart = reg(ev, "earth_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.emerald, "earth_heart", 0, 16, "律动着大地脉搏的核心宝玉", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMaterials);
-        twistedHeart = reg(ev, "twisted_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "twisted_heart", 0, 16, "被七重诅咒扭曲蜕变的邪异核心", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
-        pureHeart = reg(ev, "pure_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "pure_heart", 0, 16, "涤尽一切污秽的纯粹圣心", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
-        evilEssence = reg(ev, "evil_essence", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "evil_essence", 0, 64, "唯有讨伐凋灵（Wither）方可夺取的极恶本源精髓", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
-        evilIngot = reg(ev, "evil_ingot", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "evil_ingot", 0, 64, "极恶精髓浇铸而成的诅咒神铁", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
-        cosmicHeart = reg(ev, "cosmic_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "cosmic_heart", 0, 16, "倒映群星生灭的寰宇核心", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
-        abyssalHeart = reg(ev, "abyssal_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "abyssal_heart", 0, 16, "来自虚空深渊尽头的搏动之核", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
-        ichorDroplet = reg(ev, "ichor_droplet", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.gold, "ichor_droplet", 0, 64, "蕴含不朽神性的金色灵液滴", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
-        sacredCrystal = reg(ev, "sacred_crystal", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "sacred_crystal", 0, 64, "救赎圣光凝华而成的神圣灵晶", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
-        soulDust = reg(ev, "soul_dust", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glowstone, "soul_dust", 0, 64, "由灵魂沙与烈焰能量提炼的灵魂粉", ""), CreativeTabs.tabMaterials);
+        enderRod = reg(ev, "ender_rod", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.obsidian, "ender_rod", 0, 8, "凝缩末影能量的武器与权杖握柄", ""), CreativeTabs.tabMaterials);
+        astralDust = reg(ev, "astral_dust", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glowstone, "astral_dust", 0, 16, "闪烁星界微光的秘尘", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
+        etheriumScraps = reg(ev, "etherium_scraps", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "etherium_scraps", 0, 8, "远古以太矿晶残片，可熔炼或锻合为以太锭", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMaterials);
+        etheriumIngot = reg(ev, "etherium_ingot", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "etherium_ingot", 0, 8, "超越凡铁与艾德曼的星界神金", "").setRarityLevel(EnumRarity.epic, false), CreativeTabs.tabMaterials);
+        etheriumNugget = reg(ev, "etherium_nugget", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "etherium_nugget", 0, 32, "精炼以太金粒", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMaterials);
+        earthHeartFragment = reg(ev, "earth_heart_fragment", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.emerald, "earth_heart_fragment", 0, 16, "深层岩脉与地底遗迹孕育的大地灵片", ""), CreativeTabs.tabMaterials);
+        earthHeart = reg(ev, "earth_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.emerald, "earth_heart", 0, 4, "律动着大地脉搏的核心宝玉", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMaterials);
+        twistedHeart = reg(ev, "twisted_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "twisted_heart", 0, 4, "被七重诅咒扭曲蜕变的邪异核心", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
+        pureHeart = reg(ev, "pure_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "pure_heart", 0, 4, "涤尽一切污秽的纯粹圣心", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
+        evilEssence = reg(ev, "evil_essence", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "evil_essence", 0, 16, "唯有讨伐凋灵（Wither）方可夺取的极恶本源精髓", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
+        evilIngot = reg(ev, "evil_ingot", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "evil_ingot", 0, 8, "极恶精髓浇铸而成的诅咒神铁", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
+        cosmicHeart = reg(ev, "cosmic_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), ETHERIUM, "cosmic_heart", 0, 4, "倒映群星生灭的寰宇核心", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
+        abyssalHeart = reg(ev, "abyssal_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "abyssal_heart", 0, 4, "来自虚空深渊尽头的搏动之核", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
+        ichorDroplet = reg(ev, "ichor_droplet", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "ichor_droplet", 0, 16, "蕴含不朽神性的金色灵液滴", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMaterials);
+        sacredCrystal = reg(ev, "sacred_crystal", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "sacred_crystal", 0, 16, "救赎圣光凝华而成的神圣灵晶", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMaterials);
+        soulDust = reg(ev, "soul_dust", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glowstone, "soul_dust", 0, 16, "由灵魂沙与烈焰能量提炼的灵魂粉", ""), CreativeTabs.tabMaterials);
 
         // Rings (9)
-        cursedRing = reg(ev, "cursed_ring", makeBauble(IdUtil.getNextItemID(), Material.gold, "cursed_ring", ItemEnigmaticRelic.CAT_RING,
+        cursedRing = reg(ev, "cursed_ring", makeBauble(IdUtil.getNextItemID(), Material.diamond, "cursed_ring", ItemEnigmaticRelic.CAT_RING,
                 "佩戴后灵魂绑定且无法取下：承受七重苦难诅咒，亦获七重禁忌恩赐",
                 "抢夺/时运+1、双倍经验、按 O 开启末影箱、解锁全部诅咒与至高遗物").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
-        blessRing = reg(ev, "bless_ring", makeBauble(IdUtil.getNextItemID(), Material.gold, "bless_ring", ItemEnigmaticRelic.CAT_RING,
+        blessRing = reg(ev, "bless_ring", makeBauble(IdUtil.getNextItemID(), Material.diamond, "bless_ring", ItemEnigmaticRelic.CAT_RING,
                 "由七咒之戒经【神圣之石】涤罪升华而成：免除七咒负面，保留全部恩赐",
                 "额外获得 20% 伤害减免与生命复苏，可自由驾驭神圣与至高遗物").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
-        magnetRing = reg(ev, "magnet_ring", makeBauble(IdUtil.getNextItemID(), Material.iron, "magnet_ring", ItemEnigmaticRelic.CAT_RING,
+        magnetRing = reg(ev, "magnet_ring", makeBauble(IdUtil.getNextItemID(), Material.quartz, "magnet_ring", ItemEnigmaticRelic.CAT_RING,
                 "自动牵引周围 8 格内的掉落物与经验球", "按住潜行键时暂停吸附"), CreativeTabs.tabTools);
-        superMagnetRing = reg(ev, "super_magnet_ring", makeBauble(IdUtil.getNextItemID(), Material.gold, "super_magnet_ring", ItemEnigmaticRelic.CAT_RING,
+        superMagnetRing = reg(ev, "super_magnet_ring", makeBauble(IdUtil.getNextItemID(), Material.diamond, "super_magnet_ring", ItemEnigmaticRelic.CAT_RING,
                 "瞬间将周围 16 格内的掉落物与经验球折跃至身边", "按住潜行键时暂停折跃").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabTools);
         enderRing = reg(ev, "ender_ring", makeBauble(IdUtil.getNextItemID(), Material.obsidian, "ender_ring", ItemEnigmaticRelic.CAT_RING,
                 "随时随地按下 [O] 键即可开启随身末影箱", ""), CreativeTabs.tabTools);
@@ -182,24 +182,24 @@ public final class EnigmaticItems {
                 "荒芜领域：令周围敌对生物持续凋零并承受 +20% 额外伤害", "").setCursedOnly(), CreativeTabs.tabCombat);
         quartzRing = reg(ev, "quartz_ring", makeBauble(IdUtil.getNextItemID(), Material.quartz, "quartz_ring", ItemEnigmaticRelic.CAT_RING,
                 "魔法抗性 +25%，并强化超维权杖与法术伤害 +2.5", ""), CreativeTabs.tabCombat);
-        avariceRing = reg(ev, "avarice_ring", makeBauble(IdUtil.getNextItemID(), Material.gold, "avarice_ring", ItemEnigmaticRelic.CAT_RING,
+        avariceRing = reg(ev, "avarice_ring", makeBauble(IdUtil.getNextItemID(), Material.diamond, "avarice_ring", ItemEnigmaticRelic.CAT_RING,
                 "击败怪物与开采矿石时额外掉落绿宝石碎片、金粒与珍稀战利品", "").setCursedOnly(), CreativeTabs.tabTools);
         earthPromise = reg(ev, "earth_promise", makeBauble(IdUtil.getNextItemID(), Material.emerald, "earth_promise", ItemEnigmaticRelic.CAT_RING,
                 "削减七咒之戒的双倍受伤惩罚，并每 60 秒完全抵挡一次致命重击", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabCombat);
 
         // Amulets (7) & Real Elytras (2)
-        unwitnessedAmulet = reg(ev, "unwitnessed_amulet", makeBauble(IdUtil.getNextItemID(), Material.gold, "unwitnessed_amulet", ItemEnigmaticRelic.CAT_AMULET,
+        unwitnessedAmulet = reg(ev, "unwitnessed_amulet", makeBauble(IdUtil.getNextItemID(), Material.diamond, "unwitnessed_amulet", ItemEnigmaticRelic.CAT_AMULET,
                 "尚未见证灵魂色彩的古护符：置于背包中自动觉醒为专属神秘护身符", ""), CreativeTabs.tabCombat);
         enigmaticAmulet = reg(ev, "enigmatic_amulet", BaublesBridge.HAS_BAUBLES
                 ? new ItemEnigmaticAmulet(IdUtil.getNextItemID())
-                : new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.gold, "enigmatic_amulet", ItemEnigmaticRelic.CAT_AMULET, 1,
+                : new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "enigmatic_amulet", ItemEnigmaticRelic.CAT_AMULET, 1,
                   "灵魂绑定神秘护身符：赋予元素属性加成并在死亡时守护背包", ""), CreativeTabs.tabCombat);
         ascensionAmulet = reg(ev, "ascension_amulet", makeBauble(IdUtil.getNextItemID(), ETHERIUM, "ascension_amulet", ItemEnigmaticRelic.CAT_AMULET,
                 "融汇七色神秘护身符的全部祝福：攻伐、迅捷、抗性、坚韧、生机、汲血、潮汐",
                 "死亡时完整保留背包与饰品栏").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
         eldritchAmulet = reg(ev, "eldritch_amulet", makeBauble(IdUtil.getNextItemID(), NEFARIOUS, "eldritch_amulet", ItemEnigmaticRelic.CAT_AMULET,
                 "轻蔑之约：免疫凋零与虚弱，对怪物伤害 +25%，死亡时完整保留所有物品", "").setWorthyOnly(), CreativeTabs.tabCombat);
-        deceptionAmulet = reg(ev, "deception_amulet", makeBauble(IdUtil.getNextItemID(), Material.gold, "deception_amulet", ItemEnigmaticRelic.CAT_AMULET,
+        deceptionAmulet = reg(ev, "deception_amulet", makeBauble(IdUtil.getNextItemID(), Material.diamond, "deception_amulet", ItemEnigmaticRelic.CAT_AMULET,
                 "平息七咒引发的中立生物敌意，并降低远距离亡灵怪物的仇恨感知", ""), CreativeTabs.tabCombat);
         insignia = reg(ev, "insignia", makeBauble(IdUtil.getNextItemID(), Material.diamond, "insignia", ItemEnigmaticRelic.CAT_AMULET,
                 "迷人徽章：缩短负面药水持续时间，生命低于 40% 时获得持续再生", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabCombat);
@@ -210,7 +210,7 @@ public final class EnigmaticItems {
         chaosElytra = reg(ev, "chaos_elytra", new ItemEnigmaticElytra(IdUtil.getNextItemID(), "chaos_elytra", true), CreativeTabs.tabTransport);
 
         // Spellstones (14)
-        golemHeart = reg(ev, "golem_heart", makeBauble(IdUtil.getNextItemID(), Material.iron, "golem_heart", ItemEnigmaticRelic.CAT_SPELLSTONE,
+        golemHeart = reg(ev, "golem_heart", makeBauble(IdUtil.getNextItemID(), Material.quartz, "golem_heart", ItemEnigmaticRelic.CAT_SPELLSTONE,
                 "被动：免疫击退、近战物理减伤 +20%", "主动 [N]：岩铁之躯（8 秒抗性提升 III，冷却 25 秒）").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabCombat);
         blazingCore = reg(ev, "blazing_core", makeBauble(IdUtil.getNextItemID(), Material.blaze, "blazing_core", ItemEnigmaticRelic.CAT_SPELLSTONE,
                 "被动：完全免疫火焰与岩浆伤害并自动熄灭灼烧", "主动 [N]：烈焰新星（引燃并轰击周围敌人，冷却 25 秒）").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabCombat);
@@ -226,7 +226,7 @@ public final class EnigmaticItems {
                 "被动：单次受击伤害上限锁定为 25 点，超额伤害反弹给攻击者", "主动 [N]：非欧相位（净化负面状态并空间瞬移，冷却 18 秒）").setWorthyOnly().setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
         enigmaticItem = reg(ev, "enigmatic_item", makeBauble(IdUtil.getNextItemID(), ETHERIUM, "enigmatic_item", ItemEnigmaticRelic.CAT_SPELLSTONE,
                 "创造之心：赋予自由创造飞行、饱食恒满、全负面状态免疫与巨额减伤", "主动 [N]：创世星爆（对周围敌人降下 40 点真实神罚，冷却 5 秒）").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
-        lostEngine = reg(ev, "lost_engine", makeBauble(IdUtil.getNextItemID(), Material.ancient_metal, "lost_engine", ItemEnigmaticRelic.CAT_SPELLSTONE,
+        lostEngine = reg(ev, "lost_engine", makeBauble(IdUtil.getNextItemID(), ETHERIUM, "lost_engine", ItemEnigmaticRelic.CAT_SPELLSTONE,
                 "被动：免疫缓慢与挖掘疲劳，暴击伤害 +25%", "主动 [N]：超载驱动（10 秒速度 III + 急迫 III + 力量 II，冷却 30 秒）").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabCombat);
         forgottenIce = reg(ev, "forgotten_ice", makeBauble(IdUtil.getNextItemID(), Material.ice, "forgotten_ice", ItemEnigmaticRelic.CAT_SPELLSTONE,
                 "被动：寒霜荆棘冻结攻击者，对减速目标伤害 +25%", "主动 [N]：绝对零度（冰封周围 7 格全部敌怪并造成霜冻重伤，冷却 25 秒）").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabCombat);
@@ -270,9 +270,9 @@ public final class EnigmaticItems {
                 "暴戾之咒：对已受伤敌人造成 +35% 残酷处决伤害", "").setCursedOnly(), CreativeTabs.tabCombat);
 
         // Emblems / Charms (8)
-        monsterCharm = reg(ev, "monster_charm", makeBauble(IdUtil.getNextItemID(), Material.gold, "monster_charm", ItemEnigmaticRelic.CAT_BELT,
+        monsterCharm = reg(ev, "monster_charm", makeBauble(IdUtil.getNextItemID(), Material.diamond, "monster_charm", ItemEnigmaticRelic.CAT_BELT,
                 "怪物猎人勋章：对亡灵与敌对怪物伤害 +25%，击杀经验 +50%", ""), CreativeTabs.tabCombat);
-        miningCharm = reg(ev, "mining_charm", makeBauble(IdUtil.getNextItemID(), Material.gold, "mining_charm", ItemEnigmaticRelic.CAT_BELT,
+        miningCharm = reg(ev, "mining_charm", makeBauble(IdUtil.getNextItemID(), Material.diamond, "mining_charm", ItemEnigmaticRelic.CAT_BELT,
                 "猎宝者护符：挖掘速度 +30%、时运等级 +1、方块与实体触及距离 +1", ""), CreativeTabs.tabTools);
         berserkCharm = reg(ev, "berserk_charm", makeBauble(IdUtil.getNextItemID(), NEFARIOUS, "berserk_charm", ItemEnigmaticRelic.CAT_BELT,
                 "血战沙场之证：每损失 10% 生命值，近战伤害提升 +8%", "").setCursedOnly(), CreativeTabs.tabCombat);
@@ -280,7 +280,7 @@ public final class EnigmaticItems {
                 "地狱刃片护符：近战攻击附加炽热真伤 +3.5 并无视目标火焰抗性", "").setCursedOnly(), CreativeTabs.tabCombat);
         scorchedCharm = reg(ev, "scorched_charm", makeBauble(IdUtil.getNextItemID(), Material.blaze, "scorched_charm", ItemEnigmaticRelic.CAT_BELT,
                 "阳灼护符：免疫燃烧伤害，身处火焰或下界时持续恢复生命", ""), CreativeTabs.tabCombat);
-        adventureCharm = reg(ev, "adventure_charm", makeBauble(IdUtil.getNextItemID(), Material.mithril, "adventure_charm", ItemEnigmaticRelic.CAT_HAND,
+        adventureCharm = reg(ev, "adventure_charm", makeBauble(IdUtil.getNextItemID(), ETHERIUM, "adventure_charm", ItemEnigmaticRelic.CAT_HAND,
                 "冒险者之证：全方位提升 +15% 移动速度、攻击力与挖掘效率", ""), CreativeTabs.tabCombat);
         forgerGem = reg(ev, "forger_gem", makeBauble(IdUtil.getNextItemID(), Material.diamond, "forger_gem", ItemEnigmaticRelic.CAT_HAND,
                 "锻造者的宝石：佩戴期间额外增加 +1 护符栏位，每 6 秒自动修补手持装备与护甲耐久",
@@ -303,7 +303,7 @@ public final class EnigmaticItems {
         astralBreaker = reg(ev, "astral_breaker", new ItemEtheriumTools.AstralBreaker(IdUtil.getNextItemID(), ETHERIUM), CreativeTabs.tabTools);
 
         // Legendary Weapons, Tomes, Bow & Scepter (16)
-        theAcknowledgment = reg(ev, "the_acknowledgment", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.gold, "the_acknowledgment",
+        theAcknowledgment = reg(ev, "the_acknowledgment", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.diamond, "the_acknowledgment",
                 2.0F, false, false, EnumRarity.uncommon, "启示之证：右键翻阅七咒、术石与圣遗物完整法则指南", "近战攻击附带秘火点燃效果"), CreativeTabs.tabCombat);
         theTwist = reg(ev, "the_twist", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), NEFARIOUS, "the_twist",
                 7.0F, true, false, EnumRarity.rare, "倒转之启：对首领与高生命凶暴生物造成 180% 重创并击退目标", ""), CreativeTabs.tabCombat);
@@ -312,7 +312,7 @@ public final class EnigmaticItems {
         theBless = reg(ev, "the_bless", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), ETHERIUM, "the_bless",
                 10.0F, false, false, EnumRarity.epic, "恩惠之典：救赎圣光涤荡敌群，每次近战命中引燃目标并恢复自身生命", ""), CreativeTabs.tabCombat);
         falseJustice = reg(ev, "false_justice", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "false_justice", ItemEnigmaticRelic.CAT_UTILITY, 1, "", "").setCursedOnly().setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
-        forbiddenAxe = reg(ev, "forbidden_axe", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.adamantium, "forbidden_axe",
+        forbiddenAxe = reg(ev, "forbidden_axe", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), NEFARIOUS, "forbidden_axe",
                 9.0F, false, false, EnumRarity.rare, "行刑者之斧：对生命低于 40% 的目标造成斩杀暴击，击杀必掉头颅", ""), CreativeTabs.tabCombat);
         enderSlayer = reg(ev, "ender_slayer", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.obsidian, "ender_slayer",
                 7.0F, false, false, EnumRarity.rare, "末影之屠：对末影人、末影龙与异界生物造成 250% 毁灭伤害", ""), CreativeTabs.tabCombat);
@@ -327,7 +327,7 @@ public final class EnigmaticItems {
         dragonBow = reg(ev, "dragon_bow", new ItemDragonBow(IdUtil.getNextItemID(), ETHERIUM), CreativeTabs.tabCombat);
         astralSpear = reg(ev, "astral_spear", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), ETHERIUM, "astral_spear",
                 9.0F, false, false, EnumRarity.epic, "星光穿刺者：破空贯星之枪，右键投射星光穿刺束轰击远距目标", ""), CreativeTabs.tabCombat);
-        ichorSpear = reg(ev, "ichor_spear", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.gold, "ichor_spear",
+        ichorSpear = reg(ev, "ichor_spear", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.diamond, "ichor_spear",
                 8.5F, false, false, EnumRarity.rare, "灵液标枪：神血浸染的圣枪，右键贯通神血圣矛并净化自身", ""), CreativeTabs.tabCombat);
         evilDagger = reg(ev, "evil_dagger", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), NEFARIOUS, "evil_dagger",
                 5.0F, true, false, EnumRarity.rare, "刻咒者：镌刻诅咒印记附加凋零与破甲真实伤害", ""), CreativeTabs.tabCombat);
@@ -339,7 +339,7 @@ public final class EnigmaticItems {
                 EnumRarity.epic, true, "禁忌之果：吞食后饥饿值永不下降，但生命恢复速度减少 50%", "饮用救赎药水可解除此禁忌体质；吞食后方可激发【不洁圣杯】正面祝福"), CreativeTabs.tabFood);
         redemptionPotion = reg(ev, "redemption_potion", new ItemEnigmaticFood(IdUtil.getNextItemID(), Material.glass, 1, 1, "redemption_potion",
                 EnumRarity.epic, true, "救赎药水：解除禁忌之果诅咒，并可安全卸下七咒之戒", ""), CreativeTabs.tabBrewing);
-        unholyGrail = reg(ev, "unholy_grail", new ItemEnigmaticFood(IdUtil.getNextItemID(), Material.gold, 1, 1, "unholy_grail",
+        unholyGrail = reg(ev, "unholy_grail", new ItemEnigmaticFood(IdUtil.getNextItemID(), Material.diamond, 1, 1, "unholy_grail",
                 EnumRarity.epic, true, "不洁圣杯：永不耗尽！唯有吃下【禁忌之果】后饮用方可获得力量/再生/速度/抗性", "未吞食禁忌之果者饮用将遭受剧毒与凋零反噬"), CreativeTabs.tabBrewing);
         astralFruit = reg(ev, "astral_fruit", new ItemEnigmaticFood(IdUtil.getNextItemID(), Material.fruit, 6, 6, "astral_fruit",
                 EnumRarity.epic, true, "天体果实：吞食后永久解锁 +1 额外【戒指栏位】（打开饰品栏可见）", "同时赋予短暂星界强效再生与抗性提升"), CreativeTabs.tabFood);
@@ -363,21 +363,21 @@ public final class EnigmaticItems {
                 "虚无之书：右键释放虚空湮灭波重创前方一切敌怪", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
         soulCrystal = reg(ev, "soul_crystal", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "soul_crystal", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "灵魂水晶：七咒佩戴者陨落时剥落的灵魂碎片，右键使用找回遗失的生命上限", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMisc);
-        soulCompass = reg(ev, "soul_compass", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.gold, "soul_compass", ItemEnigmaticRelic.CAT_UTILITY, 1,
+        soulCompass = reg(ev, "soul_compass", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "soul_compass", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "被诅咒者的寻路指针：右键感应并指引上次陨落及灵魂水晶所在精确坐标", ""), CreativeTabs.tabTools);
         cursedStone = reg(ev, "cursed_stone", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "cursed_stone", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "邪恶之石：佩戴七咒之戒立于岩浆旁右键，可焚毁并移除身上的七咒之戒", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabMisc);
         blessStone = reg(ev, "bless_stone", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "bless_stone", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "神圣之石：置于背包中遭遇生死劫难（或右键共鸣）可将【七咒之戒】净化升华为【救赎之戒】", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMisc);
-        recallPotion = reg(ev, "recall_potion", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glass, "recall_potion", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        recallPotion = reg(ev, "recall_potion", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glass, "recall_potion", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "召回药水：右键饮用立即安全传送回重生床铺或世界出生点", ""), CreativeTabs.tabBrewing);
         twistedMirror = reg(ev, "twisted_mirror", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "twisted_mirror", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "扭曲魔镜：无限次使用的折跃魔镜，右键瞬移返回床铺/出生点", "").setCursedOnly(), CreativeTabs.tabTools);
-        mendingMixture = reg(ev, "mending_mixture", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glass, "mending_mixture", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        mendingMixture = reg(ev, "mending_mixture", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.glass, "mending_mixture", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "修补混合物：在工作台与受损装备无序合成（或右键修复快捷栏装备），瞬间满耐久修复", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabTools);
-        enchantmentTransposer = reg(ev, "enchantment_transposer", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "enchantment_transposer", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        enchantmentTransposer = reg(ev, "enchantment_transposer", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "enchantment_transposer", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "求知之书：与附魔装备在工作台无序合成（或右键剥离快捷栏首件附魔装备），剥离附魔为附魔书且原装备完好保留", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabTools);
-        blessAmplifier = reg(ev, "bless_amplifier", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "bless_amplifier", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        blessAmplifier = reg(ev, "bless_amplifier", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "bless_amplifier", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "神化之书：在工作台与附魔书或附魔装备合成（或右键），令其最高附魔等级突破提升 +1 级", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabTools);
         infinimeal = reg(ev, "infinimeal", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.bone, "infinimeal", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "狂野生长精华：永不耗尽的生命秘粉，右键瞬间催熟周围 5×5 农作物", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabTools);
@@ -389,7 +389,7 @@ public final class EnigmaticItems {
                 "超维之眼：潜行+右键铭刻当前坐标，直接右键跨越空间折跃回铭刻地点", "").setRarityLevel(EnumRarity.rare, true), CreativeTabs.tabTools);
         enchanterPearl = reg(ev, "enchanter_pearl", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.ender_pearl, "enchanter_pearl", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "附魔师的珍珠：右键使用为快捷栏首件未附魔装备注入高阶随机附魔", "").setCursedOnly().setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabTools);
-        guardianHeart = reg(ev, "guardian_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "guardian_heart", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        guardianHeart = reg(ev, "guardian_heart", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.diamond, "guardian_heart", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "守卫者之心：右键激发深海威压震退周围水陆敌怪，亦为高阶合成核心", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMisc);
         totemOfMalice = reg(ev, "totem_of_malice", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "totem_of_malice", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "恶意图腾：置于背包中遭遇致命伤害时自动抵死复苏，并以怨念冲击波反噬周围敌群", "").setCursedOnly().setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabCombat);
@@ -403,13 +403,13 @@ public final class EnigmaticItems {
                 "血腥狩猎手册：置于背包中令近战攻击附带 +20% 凶暴伤害与吸血", "").setCursedOnly(), CreativeTabs.tabCombat);
         antiqueBag = reg(ev, "antique_bag", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.leather, "antique_bag", ItemEnigmaticRelic.CAT_UTILITY, 1,
                 "", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMisc);
-        tatteredTome = reg(ev, "tattered_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "tattered_tome", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        tatteredTome = reg(ev, "tattered_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "tattered_tome", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "破烂书籍：右键解读可化为求知之书、空卷轴或随机附魔书", ""), CreativeTabs.tabMisc);
-        witheredTome = reg(ev, "withered_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "withered_tome", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        witheredTome = reg(ev, "withered_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), Material.paper, "withered_tome", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "凋零书籍：右键解读可获得高阶附魔书、至暗卷轴或灵魂粉", "").setRarityLevel(EnumRarity.rare, false), CreativeTabs.tabMisc);
         enigmaticEyeDormant = reg(ev, "enigmatic_eye_dormant", new ItemEnigmaticEye(IdUtil.getNextItemID(), "enigmatic_eye_dormant", false), CreativeTabs.tabMisc);
         enigmaticEyeActive = reg(ev, "enigmatic_eye_active", new ItemEnigmaticEye(IdUtil.getNextItemID(), "enigmatic_eye_active", true), CreativeTabs.tabMisc);
-        corruptedTome = reg(ev, "corrupted_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "corrupted_tome", ItemEnigmaticRelic.CAT_UTILITY, 16,
+        corruptedTome = reg(ev, "corrupted_tome", new ItemEnigmaticRelic(IdUtil.getNextItemID(), NEFARIOUS, "corrupted_tome", ItemEnigmaticRelic.CAT_UTILITY, 4,
                 "腐烂书籍：右键解读可获得神化之书、满级珍稀附魔书或深渊遗物", "").setRarityLevel(EnumRarity.epic, true), CreativeTabs.tabMisc);
     }
 }

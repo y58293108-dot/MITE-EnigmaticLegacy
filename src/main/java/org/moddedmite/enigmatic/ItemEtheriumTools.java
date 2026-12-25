@@ -49,8 +49,11 @@ public final class ItemEtheriumTools {
     public static class EtheriumPickaxe extends PickaxeItem {
         public EtheriumPickaxe(int id, Material mat) {
             super(id, mat);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_pickaxe");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
@@ -68,8 +71,12 @@ public final class ItemEtheriumTools {
     public static class EtheriumAxe extends AxeItem {
         public EtheriumAxe(int id, Material mat) {
             super(id, mat);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_axe");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
+        @Override public int getMaterialHarvestLevel() { return 5; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
@@ -86,8 +93,12 @@ public final class ItemEtheriumTools {
     public static class EtheriumShovel extends ShovelItem {
         public EtheriumShovel(int id, Material mat) {
             super(id, mat);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_shovel");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
+        @Override public int getMaterialHarvestLevel() { return 5; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
@@ -104,8 +115,12 @@ public final class ItemEtheriumTools {
     public static class EtheriumScythe extends ItemScythe {
         public EtheriumScythe(int id, Material mat) {
             super(id, mat);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_scythe");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
+        @Override public int getMaterialHarvestLevel() { return 5; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
@@ -122,8 +137,12 @@ public final class ItemEtheriumTools {
     public static class EtheriumSword extends SwordItem {
         public EtheriumSword(int id, Material mat) {
             super(id, mat);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_sword");
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
+        @Override public int getMaterialHarvestLevel() { return 5; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }
         @Override public boolean onItemRightClick(EntityPlayer p, float f, boolean c) {
@@ -140,6 +159,7 @@ public final class ItemEtheriumTools {
     public static class AstralBreaker extends PickaxeItem {
         public AstralBreaker(int id, Material mat) {
             super(id, mat);
+            this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:astral_breaker");
             this.addMaterialsEffectiveAgainst(new Material[]{
                     Material.wood, Material.grass, Material.dirt, Material.sand,
@@ -147,6 +167,8 @@ public final class ItemEtheriumTools {
                     Material.ice, Material.tree_leaves, Material.plants, Material.pumpkin
             });
         }
+        @Override public boolean containsMetal() { return false; }
+        @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }
         @Override public Item getRepairItem() { return EnigmaticItems.etheriumNugget; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.epic; }

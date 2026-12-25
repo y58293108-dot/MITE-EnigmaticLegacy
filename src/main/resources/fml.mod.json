@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "enigmaticlegacy",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "provides": [
     "enigmaticaddons"
   ],
   "name": "Enigmatic Legacy: MITE Edition",
   "license": "Enigmatic Legacy License, II Edition (Enigmatic Addons assets used with permission from Auviotre)",
-  "description": "神秘遗物(Aizistral) + 神秘遗物扩展(Auviotre已授权) 1.6.4 MITE 非商业开源重写移植版 v1.2.8。新增原生EMI插件兼容（修复EMI物品栏/合成表/熔炼/嬗变/战利品获取页显示）与MITE/黄昏重生工作台材质等级及乌鲁锭/末影棒联动合成；新增黄昏重生(MITE-ITF-Reborn)软兼容，在加载黄昏重生时全面强化地下世界新Boss【巫妖】。",
+  "description": "神秘遗物(Aizistral) + 神秘遗物扩展(Auviotre已授权) 1.6.4 MITE 非商业开源重写移植版 v1.2.9。修复匠魂MITE(TConstruct-MITE)与阶段过滤器(tconstruct-mite-emi)导致的配方被删及EMI隐藏问题；全物品同步MITE硬核堆叠上限；软兼容黄昏重生(MITE-ITF-Reborn)并强化新Boss【巫妖】。",
   "authors": [
     "Aizistral (Original Enigmatic Legacy)",
     "Auviotre (Original Enigmatic Addons, Authorized)",

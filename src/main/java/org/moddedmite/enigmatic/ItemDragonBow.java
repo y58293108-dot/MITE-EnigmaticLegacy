@@ -19,7 +19,8 @@ public class ItemDragonBow extends ItemBow {
     private Icon[] pullIcons;
 
     public ItemDragonBow(int id, Material mat) {
-        super(id, Material.mithril);
+        super(id, mat);
+        this.setMaxStackSize(1);
         this.setMaxDamage(1536);
         this.setTextureName("enigmaticlegacy:dragon_bow");
     }
@@ -49,6 +50,9 @@ public class ItemDragonBow extends ItemBow {
         if (ticksInUse >= 6) return this.pullIcons[1];
         return this.pullIcons[0];
     }
+
+    @Override public boolean containsMetal() { return false; }
+    @Override public Material getHardestMetalMaterial() { return null; }
 
     @Override
     public Item getRepairItem() {

@@ -9,6 +9,7 @@ import net.minecraft.EnumRarity;
 import net.minecraft.IInventory;
 import net.minecraft.Item;
 import net.minecraft.ItemStack;
+import net.minecraft.Material;
 import net.minecraft.Slot;
 
 import java.util.List;
@@ -23,6 +24,9 @@ public class ItemEnigmaticElytra extends ItemElytra implements IBauble {
         this.setTextureName("enigmaticlegacy:" + tex);
         this.setCraftingDifficultyAsComponent(200.0F);
     }
+
+    @Override public boolean containsMetal() { return false; }
+    @Override public Material getHardestMetalMaterial() { return null; }
 
     @Override
     public int getMaterialProtection() {

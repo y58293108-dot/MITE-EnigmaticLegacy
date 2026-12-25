@@ -30,7 +30,27 @@ public class ItemEnigmaticFood extends ItemFood {
         this.desc2 = desc2;
         this.setAlwaysEdible();
         this.setCraftingDifficultyAsComponent(100.0F);
-        this.setMaxStackSize("unholy_grail".equals(tex) ? 1 : 16);
+        this.setMaxStackSize(resolveMiteFoodStackSize(tex));
+    }
+
+    private static int resolveMiteFoodStackSize(String tex) {
+        if ("unholy_grail".equals(tex) || "redemption_potion".equals(tex)) {
+            return 1;
+        }
+        if ("ichoroot".equals(tex) || "astral_potato".equals(tex)) {
+            return 8;
+        }
+        return 4;
+    }
+
+    @Override
+    public boolean containsMetal() {
+        return false;
+    }
+
+    @Override
+    public Material getHardestMetalMaterial() {
+        return null;
     }
 
     public boolean isDrinkItem() {

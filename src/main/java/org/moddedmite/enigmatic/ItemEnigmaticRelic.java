@@ -45,7 +45,7 @@ public class ItemEnigmaticRelic extends ModItem {
 
     public ItemEnigmaticRelic(int id, String tex, int numSubtypes, int category, int stackSize, String line1, String line2) {
         super(id, tex, numSubtypes);
-        this.addMaterial(Material.gold);
+        this.addMaterial(Material.diamond);
         this.relicKey = tex;
         this.category = category;
         this.descLine1 = line1;
@@ -53,6 +53,9 @@ public class ItemEnigmaticRelic extends ModItem {
         this.setMaxStackSize(stackSize);
         this.setCraftingDifficultyAsComponent(100.0F);
     }
+
+    @Override public boolean containsMetal() { return false; }
+    @Override public Material getHardestMetalMaterial() { return null; }
 
     public ItemEnigmaticRelic setCursedOnly() {
         this.requiresCursed = true;

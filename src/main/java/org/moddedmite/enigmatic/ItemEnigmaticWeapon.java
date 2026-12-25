@@ -35,6 +35,10 @@ public class ItemEnigmaticWeapon extends SwordItem {
         this.desc2 = desc2;
     }
 
+    @Override public boolean containsMetal() { return false; }
+    @Override public Material getHardestMetalMaterial() { return null; }
+    @Override public int getMaterialHarvestLevel() { return 5; }
+
     @Override
     public float getBaseDamageVsEntity() {
         return super.getBaseDamageVsEntity() + this.bonusDamage;
