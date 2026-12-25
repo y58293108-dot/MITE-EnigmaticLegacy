@@ -20,6 +20,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            rm -rf MITE-EnigmaticLegacy-*-OpenSource
             git add -A
             git commit -m "Unpack MITE-EnigmaticLegacy v1.2.14 open-source tree"
             git push
