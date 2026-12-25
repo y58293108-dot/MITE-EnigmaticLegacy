@@ -303,8 +303,8 @@ public final class EnigmaticItems {
         astralBreaker = reg(ev, "astral_breaker", new ItemEtheriumTools.AstralBreaker(IdUtil.getNextItemID(), ETHERIUM), CreativeTabs.tabTools);
 
         // Legendary Weapons, Tomes, Bow & Scepter (16)
-        theAcknowledgment = reg(ev, "the_acknowledgment", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.diamond, "the_acknowledgment",
-                2.0F, false, false, EnumRarity.uncommon, "启示之证：右键翻阅七咒、术石与圣遗物完整法则指南", "近战攻击附带秘火点燃效果"), CreativeTabs.tabCombat);
+        theAcknowledgment = reg(ev, "the_acknowledgment", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), Material.wood, "the_acknowledgment",
+                0.0F, false, false, EnumRarity.uncommon, "启示之证：右键翻阅七咒、术石与圣遗物完整法则指南", "秘火法典（+4 伤害 / 1600 耐久，残卷不碎），攻击引燃目标 2 秒"), CreativeTabs.tabCombat);
         theTwist = reg(ev, "the_twist", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), NEFARIOUS, "the_twist",
                 7.0F, true, false, EnumRarity.rare, "倒转之启：对首领与高生命凶暴生物造成 180% 重创并击退目标", ""), CreativeTabs.tabCombat);
         theInfinitum = reg(ev, "the_infinitum", new ItemEnigmaticWeapon(IdUtil.getNextItemID(), ETHERIUM, "the_infinitum",

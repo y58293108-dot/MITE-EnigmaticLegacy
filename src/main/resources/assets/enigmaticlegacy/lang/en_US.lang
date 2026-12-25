@@ -176,3 +176,11 @@ emi.enigmatic.info.tattered_tome=Tattered Tome: Found in Dungeon, Mineshaft, and
 emi.enigmatic.info.withered_tome=Withered Tome: Found in Nether Fortress chests or dropped by the Wither under Seven Curses.
 emi.enigmatic.info.corrupted_tome=Corrupted Tome: Found in Stronghold Library chests or dropped by ITF Lich under Seven Curses.
 emi.enigmatic.info.soul_crystal=Soul Crystal: Manifests upon death while bearing the Ring of the Seven Curses.
+emi.category.enigmaticlegacy.forging=Enigmatic Arcane Forging
+emi.enigmatic.shapeless=Shapeless
+emi.enigmatic.smelting_hint=Smelt in Cobblestone / Obsidian / Netherrack Furnace
+emi.enigmatic.transmute.bless_ring=Right-click Bless Stone at >=99.5% curse time to purify Cursed Ring
+emi.enigmatic.transmute.awaken_eye=Right-click Dormant Eye in hand to awaken Inscrutable Eye
+emi.enigmatic.info.etherium_scraps=Etherium Scraps: Smelt Etherium Ore in a Cobblestone, Obsidian, or Netherrack Furnace; smelt again or combine with Mithril Ingots for Etherium Ingot.
+emi.enigmatic.info.bless_ring=Ring of Redemption: Purify the Ring of the Seven Curses by right-clicking with the Stone of Redemption after >=99.5% cursed playtime.
+emi.enigmatic.info.enigmatic_eye_active=Inscrutable Eye: Awakened by right-clicking the Dormant Eye in hand.

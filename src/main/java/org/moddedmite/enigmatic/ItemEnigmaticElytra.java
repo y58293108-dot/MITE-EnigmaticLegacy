@@ -25,6 +25,7 @@ public class ItemEnigmaticElytra extends ItemElytra implements IBauble {
         this.setCraftingDifficultyAsComponent(200.0F);
     }
 
+    @Override public boolean hasQuality() { return false; }
     @Override public boolean containsMetal() { return false; }
     @Override public Material getHardestMetalMaterial() { return null; }
 

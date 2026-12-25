@@ -52,6 +52,7 @@ public final class ItemEtheriumTools {
             this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_pickaxe");
         }
+        @Override public boolean hasQuality() { return false; }
         @Override public boolean containsMetal() { return false; }
         @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }
@@ -74,6 +75,7 @@ public final class ItemEtheriumTools {
             this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_axe");
         }
+        @Override public boolean hasQuality() { return false; }
         @Override public boolean containsMetal() { return false; }
         @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }
@@ -96,6 +98,7 @@ public final class ItemEtheriumTools {
             this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_shovel");
         }
+        @Override public boolean hasQuality() { return false; }
         @Override public boolean containsMetal() { return false; }
         @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }
@@ -118,6 +121,7 @@ public final class ItemEtheriumTools {
             this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_scythe");
         }
+        @Override public boolean hasQuality() { return false; }
         @Override public boolean containsMetal() { return false; }
         @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }
@@ -140,6 +144,7 @@ public final class ItemEtheriumTools {
             this.setMaxStackSize(1);
             this.setTextureName("enigmaticlegacy:etherium_sword");
         }
+        @Override public boolean hasQuality() { return false; }
         @Override public boolean containsMetal() { return false; }
         @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }
@@ -167,6 +172,7 @@ public final class ItemEtheriumTools {
                     Material.ice, Material.tree_leaves, Material.plants, Material.pumpkin
             });
         }
+        @Override public boolean hasQuality() { return false; }
         @Override public boolean containsMetal() { return false; }
         @Override public Material getHardestMetalMaterial() { return null; }
         @Override public int getMaterialHarvestLevel() { return 5; }

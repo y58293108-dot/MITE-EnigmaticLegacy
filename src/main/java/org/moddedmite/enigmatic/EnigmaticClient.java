@@ -78,6 +78,7 @@ public final class EnigmaticClient {
 
     public static void onClientTick() {
         if (toastTicks > 0) toastTicks--;
+        org.moddedmite.enigmatic.compat.EnigmaticEmiRuntimeHook.onClientTick();
         if (clientSpellCd > 0) clientSpellCd--;
 
         Minecraft mc = Minecraft.getMinecraft();

@@ -73,8 +73,10 @@ public class ItemEnigmaticEye extends Item implements IBauble {
         ItemStack stack = player.getHeldItemStack();
         if (stack == null) return false;
         if (!this.active) {
-            ItemStack awakened = EnigmaticEyeHelper.awaken(stack, player.worldObj, player);
-            player.inventory.setInventorySlotContents(player.inventory.currentItem, awakened);
+            if (!player.worldObj.isRemote) {
+                ItemStack awakened = EnigmaticEyeHelper.awaken(stack, player.worldObj, player);
+                player.inventory.setInventorySlotContents(player.inventory.currentItem, awakened);
+            }
             return true;
         }
         if (player.isSneaking()) {

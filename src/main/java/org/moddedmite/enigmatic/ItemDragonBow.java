@@ -51,6 +51,7 @@ public class ItemDragonBow extends ItemBow {
         return this.pullIcons[0];
     }
 
+    @Override public boolean hasQuality() { return false; }
     @Override public boolean containsMetal() { return false; }
     @Override public Material getHardestMetalMaterial() { return null; }
 

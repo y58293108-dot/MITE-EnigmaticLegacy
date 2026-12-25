@@ -280,8 +280,12 @@ public final class EnigmaticTooltipHelper {
                 info.add("");
                 info.add(HOLD_SHIFT);
             } else {
-                info.add("§6右击§5翻阅神秘遗物完整法则指南。");
-                info.add("§5作为武器攻击时，点燃目标 §64 秒§5。");
+                info.add("§6右击§5翻阅神秘遗物完整法则指南（翻阅不消耗耐久）。");
+                info.add("§5作为秘火书册造成 §6+4 §5攻击伤害（§61600 §5耐久，约 64 次挥击），");
+                info.add("§5攻击时引燃目标 §62 秒§5；残卷耗尽前自动锁耐久不碎裂（可用皮革修复）。");
+                if (ItemEnigmaticWeapon.isStarterGuideWornOut(stack)) {
+                    info.add("§c[书页已残破：秘火失效，请用皮革修复后再用于战斗]");
+                }
             }
             return;
         }

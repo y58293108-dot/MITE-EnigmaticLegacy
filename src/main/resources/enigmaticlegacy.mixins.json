@@ -37,7 +37,15 @@
     "ComponentStrongholdRoomCrossingEnigmaticMixin",
     "ComponentVillageHouse2EnigmaticMixin",
     "ServerPlayerEnigmaticMixin",
-    "CraftingManagerEnigmaticMixin"
+    "CraftingManagerEnigmaticMixin",
+    "MITEContainerCraftingEnigmaticMixin",
+    "ContainerWorkbenchEnigmaticMixin",
+    "ItemStackEnigmaticMixin",
+    "ShapedRecipesEnigmaticMixin",
+    "ShapelessRecipesEnigmaticMixin",
+    "TConstructEquipmentRecipesCompatMixin",
+    "TConstructArmorProgressionCompatMixin",
+    "TConstructRadiantPeersCompatMixin"
   ],
   "client": [
     "RenderBipedEnigmaticMixin",
@@ -47,7 +55,8 @@
     "NetClientHandlerEnigmaticMixin",
     "GuiPlayerExpandedEnigmaticMixin",
     "ElytraClientHandlerEnigmaticMixin",
-    "RenderElytraEnigmaticMixin"
+    "RenderElytraEnigmaticMixin",
+    "TConstructEmiPluginCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

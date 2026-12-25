@@ -41,6 +41,7 @@ public final class EnigmaticRecipes {
 
     @SuppressWarnings("unchecked")
     public static void registerAll(RecipeRegistryEvent ev) {
+        ALL_SPECS.clear();
         initComponentDifficulties();
         FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumOre.blockID, new ItemStack(EnigmaticItems.etheriumScraps, 1));
         FurnaceRecipes.smelting().addSmelting(EnigmaticItems.etheriumScraps.itemID, new ItemStack(EnigmaticItems.etheriumIngot, 1));
@@ -176,21 +177,43 @@ public final class EnigmaticRecipes {
                 'O', Block.obsidian, 'S', EnigmaticItems.soulDust, 'E', Item.spiderEye, 'D', EnigmaticItems.darkestScroll, 'V', EnigmaticItems.evilEssence);
         shaped(ev, new ItemStack(EnigmaticItems.survivorScroll, 1), 120.0F, "LBL", "ASA", "LML",
                 'L', Item.leather, 'B', Item.bread, 'A', Item.appleRed, 'S', EnigmaticItems.thiccScroll, 'M', Item.beefCooked);
+        boolean tcLoaded = isTConstructLoaded();
+        Item explorerBootIng = tcLoaded ? Item.bootsCopper : Item.bootsLeather;
+        Item violenceAxeIng = tcLoaded ? Item.axeCopper : Item.axeIron;
+        Item monsterSwordIng = tcLoaded ? Item.swordCopper : Item.swordIron;
+
         shaped(ev, new ItemStack(EnigmaticItems.explorerScroll, 1), 130.0F, "FCF", "BSB", "FMF",
-                'F', Item.feather, 'C', Item.compass, 'B', Item.bootsLeather, 'S', EnigmaticItems.thiccScroll, 'M', Item.map);
+                'F', Item.feather, 'C', Item.compass, 'B', explorerBootIng, 'S', EnigmaticItems.thiccScroll, 'M', Item.map);
+        shaped(ev, new ItemStack(EnigmaticItems.explorerScroll, 1), 130.0F, "FCF", "LSL", "FMF",
+                'F', Item.feather, 'C', Item.compass, 'L', Item.leather, 'S', EnigmaticItems.thiccScroll, 'M', Item.map);
         shaped(ev, new ItemStack(EnigmaticItems.hunterScroll, 1), 140.0F, "FAF", "BSB", "FAF",
                 'F', Item.feather, 'A', Item.arrowIron, 'B', Item.bow, 'S', EnigmaticItems.thiccScroll);
         shaped(ev, new ItemStack(EnigmaticItems.thunderScroll, 1), 200.0F, "AMA", "QSQ", "AEA",
                 'A', EnigmaticItems.astralDust, 'M', Item.ingotMithril, 'Q', Item.netherQuartz, 'S', EnigmaticItems.thiccScroll, 'E', Item.emerald);
         shaped(ev, new ItemStack(EnigmaticItems.violenceScroll, 1), 200.0F, "VAV", "SDS", "VHV",
-                'V', EnigmaticItems.evilEssence, 'A', Item.axeIron, 'S', EnigmaticItems.soulDust,
+                'V', EnigmaticItems.evilEssence, 'A', violenceAxeIng, 'S', EnigmaticItems.soulDust,
+                'D', EnigmaticItems.darkestScroll, 'H', EnigmaticItems.twistedHeart);
+        shaped(ev, new ItemStack(EnigmaticItems.violenceScroll, 1), 200.0F, "VAV", "SDS", "VHV",
+                'V', EnigmaticItems.evilEssence, 'A', Item.ingotIron, 'S', EnigmaticItems.soulDust,
                 'D', EnigmaticItems.darkestScroll, 'H', EnigmaticItems.twistedHeart);
 
         // 8 Emblems / Charms
         shaped(ev, new ItemStack(EnigmaticItems.monsterCharm, 1), 160.0F, "GSG", "BHB", "GIG",
-                'G', Item.ingotGold, 'S', Item.swordIron, 'B', Item.bone, 'H', EnigmaticItems.earthHeart, 'I', EnigmaticItems.soulDust);
-        shaped(ev, new ItemStack(EnigmaticItems.miningCharm, 1), 160.0F, "GPG", "EHE", "GDG",
-                'G', Item.ingotGold, 'P', Item.pickaxeAncientMetal, 'E', Item.emerald, 'H', EnigmaticItems.earthHeart, 'D', Item.diamond);
+                'G', Item.ingotGold, 'S', monsterSwordIng, 'B', Item.bone, 'H', EnigmaticItems.earthHeart, 'I', EnigmaticItems.soulDust);
+        shaped(ev, new ItemStack(EnigmaticItems.monsterCharm, 1), 160.0F, "GSG", "BHB", "GIG",
+                'G', Item.ingotGold, 'S', Item.ingotIron, 'B', Item.bone, 'H', EnigmaticItems.earthHeart, 'I', EnigmaticItems.soulDust);
+        if (tcLoaded) {
+            shaped(ev, new ItemStack(EnigmaticItems.miningCharm, 1), 160.0F, "APA", "EHE", "GDG",
+                    'A', Item.ingotAncientMetal, 'P', Item.pickaxeCopper, 'E', Item.emerald,
+                    'H', EnigmaticItems.earthHeart, 'G', Item.ingotGold, 'D', Item.diamond);
+        } else {
+            shaped(ev, new ItemStack(EnigmaticItems.miningCharm, 1), 160.0F, "GPG", "EHE", "GDG",
+                    'G', Item.ingotGold, 'P', Item.pickaxeAncientMetal, 'E', Item.emerald,
+                    'H', EnigmaticItems.earthHeart, 'D', Item.diamond);
+        }
+        shaped(ev, new ItemStack(EnigmaticItems.miningCharm, 1), 160.0F, "GAG", "EHE", "GDG",
+                'G', Item.ingotGold, 'A', Item.ingotAncientMetal, 'E', Item.emerald,
+                'H', EnigmaticItems.earthHeart, 'D', Item.diamond);
         shaped(ev, new ItemStack(EnigmaticItems.berserkCharm, 1), 220.0F, "VBV", "MHT", "VBV",
                 'V', EnigmaticItems.evilEssence, 'B', Item.blazePowder, 'M', EnigmaticItems.monsterCharm, 'H', EnigmaticItems.twistedHeart, 'T', EnigmaticItems.evilIngot);
         shaped(ev, new ItemStack(EnigmaticItems.hellBladeCharm, 1), 220.0F, "BRB", "VHV", "BIB",
@@ -389,8 +412,54 @@ public final class EnigmaticRecipes {
      *    ITF-Reborn, RustedIronCore, and EMI recognize Mithril/Tungsten/Adamantium workbenches natively!
      * 3) Appends the 3 DynamicEnigmaticRecipe handlers safely without NPE on CraftingManager.getInstance().
      */
+    public interface IRecipeAdder {
+        net.minecraft.ShapedRecipes addShaped(ItemStack out, boolean includeInLowest, Object[] args);
+        net.minecraft.ShapelessRecipes addShapeless(ItemStack out, boolean includeInLowest, Object[] args);
+    }
+
+    private static Boolean cachedTConstructLoaded = null;
+
+    public static boolean isTConstructLoaded() {
+        if (cachedTConstructLoaded == null) {
+            boolean found = false;
+            try {
+                ClassLoader cl = EnigmaticRecipes.class.getClassLoader();
+                found = cl != null && cl.getResource("tconstruct_mite.mixins.json") != null;
+            } catch (Throwable ignored) {
+            }
+            cachedTConstructLoaded = Boolean.valueOf(found);
+        }
+        return cachedTConstructLoaded.booleanValue();
+    }
+
+    public static ItemStack cleanStack(ItemStack s) {
+        if (s == null) return null;
+        return new ItemStack(s.itemID, Math.max(1, s.stackSize), s.getItemSubtype());
+    }
+
+    public static final class RecipeSpec {
+        public final boolean shapeless;
+        public final ItemStack output;
+        public final float difficulty;
+        public final Object[] args;
+
+        public RecipeSpec(boolean shapeless, ItemStack output, float difficulty, Object[] args) {
+            this.shapeless = shapeless;
+            this.output = cleanStack(output);
+            this.difficulty = difficulty;
+            this.args = args;
+        }
+    }
+
+    public static final java.util.List<RecipeSpec> ALL_SPECS = new java.util.ArrayList<RecipeSpec>();
     public static final java.util.List<IRecipe> SNAPSHOT_RECIPES = new java.util.ArrayList<IRecipe>();
+    private static final java.util.Set<IRecipe> ENIGMATIC_RECIPE_SET =
+            java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<IRecipe, Boolean>());
     private static int lastVerifiedRecipeCount = -1;
+
+    private static long outputKey(ItemStack s) {
+        return (((long) s.itemID) << 16) | (s.getItemSubtype() & 0xFFFFL);
+    }
 
     public static boolean isEnigmaticItemId(int id) {
         for (Block b : EnigmaticItems.REGISTERED_BLOCKS) {
@@ -402,28 +471,234 @@ public final class EnigmaticRecipes {
         return false;
     }
 
+    public static boolean isElytraModItem(Item item) {
+        if (item == null) return false;
+        try {
+            if (ElytraInit.ELYTRA != null && item == ElytraInit.ELYTRA) return true;
+        } catch (Throwable ignored) {
+        }
+        return item.getClass().getName().startsWith("com.inf1nlty.elytra.");
+    }
+
+    public static boolean isProtectedModItem(Item item) {
+        if (item == null) return false;
+        return isEnigmaticItemId(item.itemID) || isElytraModItem(item);
+    }
+
+    public static boolean isEnigmaticRecipe(IRecipe recipe) {
+        if (recipe == null) return false;
+        if (ENIGMATIC_RECIPE_SET.contains(recipe) || (recipe instanceof DynamicEnigmaticRecipe)) {
+            return true;
+        }
+        ItemStack out = recipe.getRecipeOutput();
+        return out != null && isEnigmaticItemId(out.itemID);
+    }
+
+    public static boolean isProtectedModRecipe(IRecipe recipe) {
+        if (recipe == null) return false;
+        if (isEnigmaticRecipe(recipe)) return true;
+        ItemStack out = recipe.getRecipeOutput();
+        return out != null && out.getItem() != null && isProtectedModItem(out.getItem());
+    }
+
+    public static boolean isEnigmaticResult(CraftingResult res) {
+        if (res == null) return false;
+        if (res.recipe != null && isProtectedModRecipe(res.recipe)) return true;
+        return res.item_stack != null && res.item_stack.getItem() != null && isProtectedModItem(res.item_stack.getItem());
+    }
+
+    /**
+     * Pure vanilla 1.6.4-MITE ShapedRecipes grid matcher, completely immune to third-party @Inject cancellations
+     * on ShapedRecipes.matches(). Works for both 3x3 workbenches and 2x2 player inventory grids.
+     */
+    public static boolean matchesShapedClean(int recipeWidth, int recipeHeight, ItemStack[] recipeItems, InventoryCrafting inv) {
+        if (inv == null || recipeItems == null) return false;
+        int gridDim = inv.getSizeInventory() >= 9 ? 3 : 2;
+        if (recipeWidth > gridDim || recipeHeight > gridDim) return false;
+        for (int offX = 0; offX <= gridDim - recipeWidth; offX++) {
+            for (int offY = 0; offY <= gridDim - recipeHeight; offY++) {
+                if (checkShapedOffset(recipeWidth, recipeHeight, recipeItems, inv, gridDim, offX, offY, true)) {
+                    return true;
+                }
+                if (checkShapedOffset(recipeWidth, recipeHeight, recipeItems, inv, gridDim, offX, offY, false)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean checkShapedOffset(int w, int h, ItemStack[] items, InventoryCrafting inv,
+                                             int gridDim, int offX, int offY, boolean mirror) {
+        for (int x = 0; x < gridDim; x++) {
+            for (int y = 0; y < gridDim; y++) {
+                int rx = x - offX;
+                int ry = y - offY;
+                ItemStack expected = null;
+                if (rx >= 0 && ry >= 0 && rx < w && ry < h) {
+                    int idx = mirror ? (w - rx - 1 + ry * w) : (rx + ry * w);
+                    if (idx >= 0 && idx < items.length) {
+                        expected = items[idx];
+                    }
+                }
+                ItemStack actual = inv.getStackInRowAndColumn(x, y);
+                if (actual == null && expected == null) continue;
+                if (actual == null || expected == null) return false;
+                if (expected.itemID != actual.itemID) return false;
+                if (expected.getItemSubtype() != 32767 && expected.getItemSubtype() != actual.getItemSubtype()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static boolean matchesShapelessClean(java.util.List recipeItems, InventoryCrafting inv) {
+        if (inv == null || recipeItems == null) return false;
+        int gridDim = inv.getSizeInventory() >= 9 ? 3 : 2;
+        java.util.ArrayList remaining = new java.util.ArrayList(recipeItems);
+        for (int y = 0; y < gridDim; y++) {
+            for (int x = 0; x < gridDim; x++) {
+                ItemStack actual = inv.getStackInRowAndColumn(x, y);
+                if (actual != null) {
+                    boolean matched = false;
+                    java.util.Iterator it = remaining.iterator();
+                    while (it.hasNext()) {
+                        ItemStack req = (ItemStack) it.next();
+                        if (req != null && actual.itemID == req.itemID
+                                && (req.getItemSubtype() == 32767 || actual.getItemSubtype() == req.getItemSubtype())) {
+                            matched = true;
+                            it.remove();
+                            break;
+                        }
+                    }
+                    if (!matched) return false;
+                }
+            }
+        }
+        return remaining.isEmpty();
+    }
+
+    public static CraftingResult findFallbackEnigmaticResult(InventoryCrafting inv, World world) {
+        if (inv == null || SNAPSHOT_RECIPES.isEmpty()) return null;
+        for (int i = 0; i < SNAPSHOT_RECIPES.size(); i++) {
+            IRecipe r = SNAPSHOT_RECIPES.get(i);
+            if (r != null && r.matches(inv, world)) {
+                CraftingResult res = r.getCraftingResult(inv);
+                if (res != null) {
+                    return res;
+                }
+            }
+        }
+        return null;
+    }
+
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public static void postInitRecipes(java.util.List recipeList) {
+    public static void postInitRecipes(java.util.List recipeList, IRecipeAdder adder) {
         if (recipeList == null) return;
         SNAPSHOT_RECIPES.clear();
+        ENIGMATIC_RECIPE_SET.clear();
 
         Item itfRod = org.moddedmite.enigmatic.compat.EnigmaticITFCompat.getITFEnderRod();
         int itfRodId = itfRod != null ? itfRod.itemID : -1;
 
+        // 1. Count expected Enigmatic recipes per outputKey vs surviving recipes after MITE-ITE / TConstruct-MITE
+        java.util.Map<Long, Integer> expectedCounts = new java.util.HashMap<Long, Integer>();
+        for (RecipeSpec spec : ALL_SPECS) {
+            if (spec.output != null && isEnigmaticItemId(spec.output.itemID)) {
+                long k = outputKey(spec.output);
+                Integer prev = expectedCounts.get(k);
+                expectedCounts.put(k, prev == null ? 1 : prev + 1);
+            }
+        }
+
+        java.util.Map<Long, Integer> survivingCounts = new java.util.HashMap<Long, Integer>();
+        for (Object obj : recipeList) {
+            if (!(obj instanceof IRecipe)) continue;
+            ItemStack out = ((IRecipe) obj).getRecipeOutput();
+            if (out != null && isEnigmaticItemId(out.itemID)) {
+                long k = outputKey(out);
+                Integer prev = survivingCounts.get(k);
+                survivingCounts.put(k, prev == null ? 1 : prev + 1);
+            }
+        }
+
+        java.util.Set<Long> wipedKeys = new java.util.HashSet<Long>();
+        for (java.util.Map.Entry<Long, Integer> e : expectedCounts.entrySet()) {
+            Integer surv = survivingCounts.get(e.getKey());
+            int sCnt = surv == null ? 0 : surv.intValue();
+            if (sCnt < e.getValue().intValue()) {
+                wipedKeys.add(e.getKey());
+            }
+        }
+
+        // 2. Clean partial survivors for wipedKeys and re-register all wiped RecipeSpecs
+        int reregistered = 0;
+        if (!wipedKeys.isEmpty() && adder != null) {
+            java.util.Iterator it = recipeList.iterator();
+            while (it.hasNext()) {
+                Object obj = it.next();
+                if (obj instanceof IRecipe) {
+                    ItemStack out = ((IRecipe) obj).getRecipeOutput();
+                    if (out != null && wipedKeys.contains(outputKey(out))) {
+                        it.remove();
+                        Item outItem = out.getItem();
+                        if (outItem != null && isEnigmaticItemId(outItem.itemID)) {
+                            outItem.num_recipes = 0;
+                        }
+                    }
+                }
+            }
+
+            for (RecipeSpec spec : ALL_SPECS) {
+                if (spec.output == null || !wipedKeys.contains(outputKey(spec.output))) continue;
+                try {
+                    ItemStack cleanOut = cleanStack(spec.output);
+                    IRecipe created = spec.shapeless
+                            ? adder.addShapeless(cleanOut, true, spec.args)
+                            : adder.addShaped(cleanOut, true, spec.args);
+                    if (created != null) {
+                        created.setDifficulty(spec.difficulty);
+                        created.setMaterialToCheckToolBenchHardnessAgainst(null);
+                        created.setSkillsets(null);
+                        Item outItem = cleanOut.getItem();
+                        if (outItem != null) {
+                            outItem.setAsCraftingProduct();
+                            if (outItem.getLowestCraftingDifficultyToProduce() >= 3.4028235E38F) {
+                                outItem.setLowestCraftingDifficultyToProduce(spec.difficulty);
+                            }
+                        }
+                        reregistered++;
+                    }
+                } catch (Throwable t) {
+                    t.printStackTrace();
+                }
+            }
+        }
+
+        // 3. Normalize all Enigmatic & Elytra recipes (unlock on all workbenches, clear skillsets)
         for (Object obj : recipeList) {
             if (!(obj instanceof IRecipe)) continue;
             IRecipe r = (IRecipe) obj;
             ItemStack out = r.getRecipeOutput();
             if (out != null && out.getItem() != null) {
-                boolean ours = isEnigmaticItemId(out.itemID);
+                boolean ours = isProtectedModItem(out.getItem());
                 if (!ours && itfRodId > 0 && out.itemID == itfRodId && obj instanceof net.minecraft.ShapelessRecipes) {
                     ours = true;
                 }
                 if (ours) {
-                    // Exempt Enigmatic arcane recipes from MITE/TConstruct workbench metal hardness & skillset locks
                     r.setMaterialToCheckToolBenchHardnessAgainst(null);
                     r.setSkillsets(null);
-                    SNAPSHOT_RECIPES.add(r);
+                    Item outItem = out.getItem();
+                    outItem.setAsCraftingProduct();
+                    if (outItem.getLowestCraftingDifficultyToProduce() >= 3.4028235E38F) {
+                        outItem.setLowestCraftingDifficultyToProduce(Math.max(20.0F, r.getUnmodifiedDifficulty()));
+                    }
+                    if (isEnigmaticItemId(out.itemID) || (itfRodId > 0 && out.itemID == itfRodId)) {
+                        SNAPSHOT_RECIPES.add(r);
+                    }
+                    ENIGMATIC_RECIPE_SET.add(r);
                 }
             }
         }
@@ -437,14 +712,15 @@ public final class EnigmaticRecipes {
         SNAPSHOT_RECIPES.add(d1);
         SNAPSHOT_RECIPES.add(d2);
         SNAPSHOT_RECIPES.add(d3);
+        ENIGMATIC_RECIPE_SET.add(d1);
+        ENIGMATIC_RECIPE_SET.add(d2);
+        ENIGMATIC_RECIPE_SET.add(d3);
         lastVerifiedRecipeCount = recipeList.size();
-        System.out.println("[EnigmaticLegacy] Snapshotted " + SNAPSHOT_RECIPES.size() + " Enigmatic crafting recipes.");
+        System.out.println("[EnigmaticLegacy] Re-registered " + reregistered
+                + " equipment/weapon recipes wiped during bootstrap; total active Enigmatic recipes: "
+                + SNAPSHOT_RECIPES.size() + " (tconstructCompat=" + isTConstructLoaded() + ").");
     }
 
-    /**
-     * Fast self-healing guard: if TConstruct-MITE (or any post-init recipe modifier) removed any Enigmatic
-     * recipe during CraftingRecipeRegisterEvent, immediately restores it to CraftingManager and Item.recipes!
-     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void ensureRecipesRestored(java.util.List recipeList) {
         if (recipeList == null || SNAPSHOT_RECIPES.isEmpty()) return;
@@ -461,6 +737,8 @@ public final class EnigmaticRecipes {
         for (IRecipe r : SNAPSHOT_RECIPES) {
             if (r == null) continue;
             r.setMaterialToCheckToolBenchHardnessAgainst(null);
+            r.setSkillsets(null);
+            ENIGMATIC_RECIPE_SET.add(r);
             if (!present.containsKey(r)) {
                 recipeList.add(r);
                 present.put(r, Boolean.TRUE);
@@ -490,10 +768,9 @@ public final class EnigmaticRecipes {
 
         lastVerifiedRecipeCount = recipeList.size();
         if (restored > 0) {
-            System.out.println("[EnigmaticLegacy] Restored " + restored + " Enigmatic recipes removed by external mod.");
+            System.out.println("[EnigmaticLegacy] Restored " + restored + " Enigmatic recipes removed post-init.");
         }
     }
-
 
     private static void setCompDiff(Item item, float diff) {
         if (item != null) {
@@ -512,7 +789,10 @@ public final class EnigmaticRecipes {
         ensureVanillaCompDiff(Item.book, 30.0F);
         ensureVanillaCompDiff(Item.glassBottle, 20.0F);
         ensureVanillaCompDiff(Item.compass, 80.0F);
-        // Base materials & custom ingots/dusts
+        ensureVanillaCompDiff(Item.bootsCopper, 100.0F);
+        ensureVanillaCompDiff(Item.axeCopper, 80.0F);
+        ensureVanillaCompDiff(Item.swordCopper, 60.0F);
+        ensureVanillaCompDiff(Item.pickaxeCopper, 80.0F);
         setCompDiff(EnigmaticItems.ironRing, 25.0F);
         setCompDiff(EnigmaticItems.goldenRing, 40.0F);
         setCompDiff(EnigmaticItems.thiccScroll, 20.0F);
@@ -534,7 +814,6 @@ public final class EnigmaticRecipes {
         setCompDiff(EnigmaticItems.ichorDroplet, 60.0F);
         setCompDiff(EnigmaticItems.sacredCrystal, 100.0F);
 
-        // Relics / spellstones / intermediates used in crafting
         setCompDiff(EnigmaticItems.magnetRing, 60.0F);
         setCompDiff(EnigmaticItems.unwitnessedAmulet, 70.0F);
         setCompDiff(EnigmaticItems.enigmaticAmulet, 70.0F);
@@ -565,14 +844,12 @@ public final class EnigmaticRecipes {
         setCompDiff(EnigmaticItems.animalGuidebook, 30.0F);
         setCompDiff(EnigmaticItems.hunterGuidebook, 35.0F);
 
-        // Tools / weapons used as crafting components (warned in latest_game.log)
         setCompDiff(EnigmaticItems.etheriumPickaxe, 260.0F);
         setCompDiff(EnigmaticItems.etheriumAxe, 260.0F);
         setCompDiff(EnigmaticItems.etheriumShovel, 220.0F);
         setCompDiff(EnigmaticItems.theAcknowledgment, 20.0F);
         setCompDiff(EnigmaticItems.theTwist, 240.0F);
 
-        // Storage blocks' ItemBlocks if registered
         if (EnigmaticItems.etheriumBlock != null && Item.itemsList[EnigmaticItems.etheriumBlock.blockID] != null) {
             Item.itemsList[EnigmaticItems.etheriumBlock.blockID].setCraftingDifficultyAsComponent(900.0F);
         }
@@ -582,11 +859,15 @@ public final class EnigmaticRecipes {
     }
 
     private static void shaped(RecipeRegistryEvent ev, ItemStack out, float diff, Object... args) {
-        ev.registerShapedRecipe(out, true, args).difficulty(diff);
+        ItemStack clean = cleanStack(out);
+        ALL_SPECS.add(new RecipeSpec(false, clean, diff, args));
+        ev.registerShapedRecipe(cleanStack(out), true, args).difficulty(diff);
     }
 
     private static void shapeless(RecipeRegistryEvent ev, ItemStack out, float diff, Object... args) {
-        ev.registerShapelessRecipe(out, true, args).difficulty(diff);
+        ItemStack clean = cleanStack(out);
+        ALL_SPECS.add(new RecipeSpec(true, clean, diff, args));
+        ev.registerShapelessRecipe(cleanStack(out), true, args).difficulty(diff);
     }
 
     public static class DynamicEnigmaticRecipe implements IRecipe {
@@ -657,7 +938,11 @@ public final class EnigmaticRecipes {
                 }
             }
             if (resultStack == null) return null;
-            return new CraftingResult(resultStack, this.difficulty, this.skillsets, this).setExperienceCostExempt();
+            CraftingResult cr = new CraftingResult(resultStack, this.difficulty, this.skillsets, this).setExperienceCostExempt();
+            if (mode == 1) {
+                cr.setRepair();
+            }
+            return cr;
         }
 
         @Override public int getRecipeSize() { return 2; }

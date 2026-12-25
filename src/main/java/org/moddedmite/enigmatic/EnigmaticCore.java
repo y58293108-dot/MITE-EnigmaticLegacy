@@ -1035,7 +1035,7 @@ public final class EnigmaticCore {
 
         ItemStack heldForBook = attacker.getHeldItemStack();
         if (AntiqueBagHelper.hasBookInActiveBag(attacker, EnigmaticItems.theAcknowledgment)) {
-            target.setFire(3);
+            target.setFire(2);
         }
         if ((cursed || redeemed) && AntiqueBagHelper.hasBookInActiveBag(attacker, EnigmaticItems.theTwist)
                 && (heldForBook == null || heldForBook.itemID != EnigmaticItems.theTwist.itemID)
@@ -1152,7 +1152,9 @@ public final class EnigmaticCore {
         }
 
         if ("the_acknowledgment".equals(wp.weaponKey)) {
-            target.setFire(4);
+            if (!ItemEnigmaticWeapon.isStarterGuideWornOut(stack)) {
+                target.setFire(2);
+            }
 
         } else if ("eldritch_pan".equals(wp.weaponKey)) {
             target.worldObj.playSoundAtEntity(target, "enigmaticlegacy:pan_clang", 1.0F, 0.95F + RAND.nextFloat() * 0.15F);
